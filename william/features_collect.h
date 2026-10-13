@@ -1,22 +1,22 @@
 #ifndef AOM_FEATURES_COLLECT_H
 #define AOM_FEATURES_COLLECT_H
 
-// Deve gerar csv?
-#define WILLIAM_COLLECT_FEATURES 0
+// Deve gerar csv com features?
+#define WILLIAM_COLLECT_FEATURES 1
 
 struct features_interp_filters {
-  int filter_idx;
   char *bsize;  // str
-  int skip_pred;
+  long long int ref_best_rd;
+  long long int ref_skip_rd;
+  long long int best_est_rd;
+  int do_tx_search;
+  int rate_mv;
   int num_planes;
-  int tmp_rs;
-  long long int min_rd;
-  int switchable_rate;
-  long long int rd;
-  int last_best__as_filters__y_filter;
-  int last_best__as_filters__x_filter;
-
-  int discard;  // feature a ser predita
+  int is_comp_pred;
+  int rate2_nocoeff;
+  int interintra_allowed;
+  int txfm_rd_gate_level;
+  char *update_type;  // str
 
   // x
   int x__qindex;
@@ -143,8 +143,8 @@ struct features_interp_filters {
   unsigned char mbmi__cdef_strength;
 
   // mbi->interp_filter
-  int mbmi__interp_filters__as_filters__y_filter;
-  int mbmi__interp_filters__as_filters__x_filter;
+  char *mbmi__interp_filters__as_filters__y_filter;  // str
+  char *mbmi__interp_filters__as_filters__x_filter;  // str
 
   // mbi->mv
   int mbmi__mv__0__as_mv__row;
@@ -174,8 +174,8 @@ struct features_interp_filters {
   unsigned char xd__left_mbmi__cdef_strength;
 
   // xd__left_mbmi->interp_filter
-  int xd__left_mbmi__interp_filters__as_filters__y_filter;
-  int xd__left_mbmi__interp_filters__as_filters__x_filter;
+  char *xd__left_mbmi__interp_filters__as_filters__y_filter;  // str
+  char *xd__left_mbmi__interp_filters__as_filters__x_filter;  // str
 
   // xd__left_mbmi->mv
   int xd__left_mbmi__mv__0__as_mv__row;
@@ -205,8 +205,8 @@ struct features_interp_filters {
   unsigned char xd__above_mbmi__cdef_strength;
 
   // xd__above_mbmi->interp_filter
-  int xd__above_mbmi__interp_filters__as_filters__y_filter;
-  int xd__above_mbmi__interp_filters__as_filters__x_filter;
+  char *xd__above_mbmi__interp_filters__as_filters__y_filter;  // str
+  char *xd__above_mbmi__interp_filters__as_filters__x_filter;  // str
 
   // xd__above_mbmi->mv
   int xd__above_mbmi__mv__0__as_mv__row;
@@ -220,13 +220,21 @@ struct features_interp_filters {
   long long int rd_stats__sse;
   int rd_stats__skip_txfm;
 
-  // rd_stats_luma
-  int rd_stats_luma__rate;
-  int rd_stats_luma__zero_rate;
-  long long int rd_stats_luma__dist;
-  long long int rd_stats_luma__rdcost;
-  long long int rd_stats_luma__sse;
-  int rd_stats_luma__skip_txfm;
+  // rd_stats_y
+  int rd_stats_y__rate;
+  int rd_stats_y__zero_rate;
+  long long int rd_stats_y__dist;
+  long long int rd_stats_y__rdcost;
+  long long int rd_stats_y__sse;
+  int rd_stats_y__skip_txfm;
+
+  // rd_stats_uv
+  int rd_stats_uv__rate;
+  int rd_stats_uv__zero_rate;
+  long long int rd_stats_uv__dist;
+  long long int rd_stats_uv__rdcost;
+  long long int rd_stats_uv__sse;
+  int rd_stats_uv__skip_txfm;
 
   // cpi
   int cpi__skip_tpl_setup_stats;
@@ -592,8 +600,8 @@ struct features_interp_filters {
   int cpi__oxcf__q_cfg__qm_minlevel;
   int cpi__oxcf__q_cfg__qm_maxlevel;
   int cpi__oxcf__q_cfg__quant_b_adapt;
-  char *cpi__oxcf__q_cfg__aq_mode;          // str
-  char *cpi__oxcf__q_cfg__deltaq_mode;      // str
+  char *cpi__oxcf__q_cfg__aq_mode;      // str
+  char *cpi__oxcf__q_cfg__deltaq_mode;  // str
   int cpi__oxcf__q_cfg__deltaq_strength;
   int cpi__oxcf__q_cfg__enable_chroma_deltaq;
   int cpi__oxcf__q_cfg__enable_hdr_deltaq;
@@ -669,7 +677,34 @@ struct features_interp_filters {
   double cpi__twopass_frame__stats_in__log_intra_error;
   double cpi__twopass_frame__stats_in__log_coded_error;
 
-  int prediction;
+  // tile_data
+  unsigned long long int tile_data__abs_sum_level;
+  unsigned int tile_data__allow_update_cdf;
+
+  // tile_data->tile_info
+  int tile_data__tile_info__mi_row_start;
+  int tile_data__tile_info__mi_row_end;
+  int tile_data__tile_info__mi_col_start;
+  int tile_data__tile_info__mi_col_end;
+  int tile_data__tile_info__tile_row;
+  int tile_data__tile_info__tile_col;
+
+  // tile_data->firstpass_top_mv
+  int tile_data__firstpass_top_mv__row;
+  int tile_data__firstpass_top_mv__col;
+
+  // args
+  int args__ref_frame_cost;
+  int args__single_comp_cost;
+  int args__skip_ifs;
+  int args__start_mv_cnt;
+  int args__interp_filter_stats_idx;
+  int args__wedge_index;
+  int args__wedge_sign;
+  int args__diffwtd_index;
+  unsigned int args__best_pred_sse;
+
+  int discard;  // feature a ser predita
 };
 
 char *block_size(int i);
@@ -730,10 +765,12 @@ char *deltaq_mode(int i);
 
 char *frame_content_type(int i);
 
+char *frame_update_type(int i);
+
 void collect_init(struct features_interp_filters *features);
 
 void collect_finalize(struct features_interp_filters *features);
 
-void open_file(const char *fn);
+void collect_filename(const char *fn);
 
 #endif  // AOM_FEATURES_COLLECT_H
