@@ -943,13 +943,13 @@ static unsigned int lcg_rand16(unsigned int *state) {
 void collect_finalize(struct features_interp_filters *features) {
   if (features->discard == -1) return;
 
-  if (strcmp("OBMC", features->mbmi__motion_mode) != 0) return;
-
-  if (features->discard == 1) {
-    if (lcg_rand16(&seed) % write_filter_prob_true > 0) return;
-  } else {
-    if (lcg_rand16(&seed) % write_filter_prob_false > 0) return;
-  }
+  // if (strcmp("OBMC", features->mbmi__motion_mode) != 0) return;
+  //
+  // if (features->discard == 1) {
+  //   if (lcg_rand16(&seed) % write_filter_prob_true > 0) return;
+  // } else {
+  //   if (lcg_rand16(&seed) % write_filter_prob_false > 0) return;
+  // }
 
   FILE *file = fopen(filename, "a");
 

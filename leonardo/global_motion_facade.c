@@ -75,385 +75,14 @@ static int gm_get_params_cost(const WarpedMotionParams *gm,
   return (params_cost << AV1_PROB_COST_SHIFT);
 }
 
-// For the given reference frame, computes the global motion parameters for
-// different motion models and finds the best.
-static inline void compute_global_motion_for_ref_frame(
-    AV1_COMP *cpi, struct aom_internal_error_info *error_info,
-    YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES], int frame,
-    MotionModel *motion_models, uint8_t *segment_map, const int segment_map_w,
-    const int segment_map_h, const WarpedMotionParams *ref_params) {
-  AV1_COMMON *const cm = &cpi->common;
-  MACROBLOCKD *const xd = &cpi->td.mb.e_mbd;
-  int src_width = cpi->source->y_crop_width;
-  int src_height = cpi->source->y_crop_height;
-  int src_stride = cpi->source->y_stride;
-  assert(ref_buf[frame] != NULL);
-  int bit_depth = cpi->common.seq_params->bit_depth;
-  GlobalMotionMethod global_motion_method = default_global_motion_method;
-  int downsample_level = cpi->sf.gm_sf.downsample_level;
-  int num_refinements = cpi->sf.gm_sf.num_refinement_steps;
-  int gm_erroradv_tr_level = cpi->sf.gm_sf.gm_erroradv_tr_level;
-  bool mem_alloc_failed = false;
-
-  assert(gm_erroradv_tr_level < 3);
-  // Select the best model based on fractional error reduction.
-  // By initializing this to erroradv_tr, the same logic which is used to
-  // select the best model will automatically filter out any model which
-  // doesn't meet the required quality threshold
-
-  //aqui é bem onde o william mexeu no tcc dele, o ideal seria que fosse niveis acima disso
-  double best_erroradv = erroradv_tr[gm_erroradv_tr_level];
-  for (TransformationType model = FIRST_GLOBAL_TRANS_TYPE;
-       model <= LAST_GLOBAL_TRANS_TYPE; ++model) {
-
-    // da pra coletar as features aqui
-    // varios lugares tem continue, ou seja, nao ta executando a ferramenta, ta pulando, da pra finalizar a coleta em todos os continues
-    // e dai dizer que o skip foi 1 e nao foi usada
-    // uma opção é coletar elas aqui dentro, tendo acesso se pulou ou não, mas eu também tenho acesso as com mais nível no topo
-    // e qndo o modelo estiver treinado eu posso aplicar ele no topo e pula arvore e pular certas coisas
-    // se eu coletar aqui e pular aqui, to executando tudo acima e pulando oq ta abaixo
-    // mas se eu treinar aqui e pular la em cima, vou pular tudo oq ta acima e abaixo
-
-    if (!aom_compute_global_motion(model, cpi->source, ref_buf[frame],
-                                   bit_depth, global_motion_method,
-                                   downsample_level, motion_models,
-                                   RANSAC_NUM_MOTIONS, &mem_alloc_failed)) {
-      if (mem_alloc_failed) {
-        aom_internal_error(error_info, AOM_CODEC_MEM_ERROR,
-                           "Failed to allocate global motion buffers");
-      }
-      continue;
-    }
-
-    for (int i = 0; i < RANSAC_NUM_MOTIONS; ++i) {
-      if (motion_models[i].num_inliers == 0) continue;
-
-      WarpedMotionParams tmp_wm_params;
-      av1_convert_model_to_params(motion_models[i].params, &tmp_wm_params);
-
-      // Check that the generated model is warp-able
-      if (!av1_get_shear_params(&tmp_wm_params)) continue;
-
-      // Skip models that we won't use (IDENTITY or TRANSLATION)
-      //
-      // For IDENTITY type models, we don't need to evaluate anything because
-      // all the following logic is effectively comparing the estimated model
-      // to an identity model.
-      //
-      // For TRANSLATION type global motion models, gm_get_motion_vector() gives
-      // the wrong motion vector (see comments in that function for details).
-      // As translation-type models do not give much gain, we can avoid this bug
-      // by never choosing a TRANSLATION type model
-      if (tmp_wm_params.wmtype <= TRANSLATION) continue;
-
-      av1_compute_feature_segmentation_map(
-          segment_map, segment_map_w, segment_map_h, motion_models[i].inliers,
-          motion_models[i].num_inliers);
-
-      int64_t ref_frame_error = av1_segmented_frame_error(
-          is_cur_buf_hbd(xd), xd->bd, ref_buf[frame]->y_buffer,
-          ref_buf[frame]->y_stride, cpi->source->y_buffer, src_stride,
-          src_width, src_height, segment_map, segment_map_w);
-
-      if (ref_frame_error == 0) continue;
-
-      // aqui é onde ele pula, da pra tentar pular o proprio compute motion
-      // preciso entender qndo pular
-      // eu nao quero prever se vai dar erro, quero prever se é ruim
-
-      const int64_t warp_error = av1_refine_integerized_param(
-          &tmp_wm_params, tmp_wm_params.wmtype, is_cur_buf_hbd(xd), xd->bd,
-          ref_buf[frame]->y_buffer, ref_buf[frame]->y_crop_width,
-          ref_buf[frame]->y_crop_height, ref_buf[frame]->y_stride,
-          cpi->source->y_buffer, src_width, src_height, src_stride,
-          num_refinements, ref_frame_error, segment_map, segment_map_w,
-          erroradv_tr[gm_erroradv_tr_level]);
-
-      // av1_refine_integerized_param() can return a simpler model type than
-      // its input, so re-check model type here
-      if (tmp_wm_params.wmtype <= TRANSLATION) continue;
-
-      double erroradvantage = (double)warp_error / ref_frame_error;
-
-      // Check that the model signaling cost is not too high
-      if (!av1_is_enough_erroradvantage(
-              erroradvantage,
-              gm_get_params_cost(&tmp_wm_params, ref_params,
-                                 cm->features.allow_high_precision_mv),
-              erroradv_tr[gm_erroradv_tr_level])) {
-        continue;
-      }
-
-      // se aqui for sim, a ferramenta foi usada
-      // aqui dentro é um bom lugar pra dizer que foi usado e colocar skip 0
-
-      if (erroradvantage < best_erroradv) {
-        // da pra colocar aqui o skip e dizer que a ferramenta foi selecionada
-        // mas o ideal seria até fora disso e nem entrar no for
-        // meu modelo precisa prever qual vai ser a decisão la na frente
-        best_erroradv = erroradvantage;
-        // Save the wm_params modified by
-        // av1_refine_integerized_param() rather than motion index to
-        // avoid rerunning refine() below.
-        memcpy(&(cm->global_motion[frame]), &tmp_wm_params,
-               sizeof(WarpedMotionParams));
-      }
-    }
-  }
-}
-
-// Computes global motion for the given reference frame.
-void av1_compute_gm_for_valid_ref_frames(
-    AV1_COMP *cpi, struct aom_internal_error_info *error_info,
-    YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES], int frame,
-    MotionModel *motion_models, uint8_t *segment_map, int segment_map_w,
-    int segment_map_h) {
-  AV1_COMMON *const cm = &cpi->common;
-  const WarpedMotionParams *ref_params =
-      cm->prev_frame ? &cm->prev_frame->global_motion[frame]
-                     : &default_warp_params;
-
-  compute_global_motion_for_ref_frame(cpi, error_info, ref_buf, frame,
-                                      motion_models, segment_map, segment_map_w,
-                                      segment_map_h, ref_params);
-}
-
-// Loops over valid reference frames and computes global motion estimation.
-static inline void compute_global_motion_for_references(
-    AV1_COMP *cpi, YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES],
-    FrameDistPair reference_frame[REF_FRAMES - 1], int num_ref_frames,
-    MotionModel *motion_models, uint8_t *segment_map, const int segment_map_w,
-    const int segment_map_h) {
-  AV1_COMMON *const cm = &cpi->common;
-  struct aom_internal_error_info *const error_info =
-      cpi->td.mb.e_mbd.error_info;
-  // Compute global motion w.r.t. reference frames starting from the nearest ref
-  // frame in a given direction.
-  for (int frame = 0; frame < num_ref_frames; frame++) {
-    int ref_frame = reference_frame[frame].frame;
-    av1_compute_gm_for_valid_ref_frames(cpi, error_info, ref_buf, ref_frame,
-                                        motion_models, segment_map,
-                                        segment_map_w, segment_map_h);
-    // If global motion w.r.t. current ref frame is
-    // INVALID/TRANSLATION/IDENTITY, skip the evaluation of global motion w.r.t
-    // the remaining ref frames in that direction.
-    if (cpi->sf.gm_sf.prune_ref_frame_for_gm_search &&
-        cm->global_motion[ref_frame].wmtype <= TRANSLATION)
-      break;
-  }
-}
-
-// Compares the distance in 'a' and 'b'. Returns 1 if the frame corresponding to
-// 'a' is farther, -1 if the frame corresponding to 'b' is farther, 0 otherwise.
-static int compare_distance(const void *a, const void *b) {
-  const int diff =
-      ((FrameDistPair *)a)->distance - ((FrameDistPair *)b)->distance;
-  if (diff > 0)
-    return 1;
-  else if (diff < 0)
-    return -1;
-  return 0;
-}
-
-static int disable_gm_search_based_on_stats(const AV1_COMP *const cpi) {
-  int is_gm_present = 1;
-
-  // Check number of GM models only in GF groups with ARF frames. GM param
-  // estimation is always done in the case of GF groups with no ARF frames (flat
-  // gops)
-  if (cpi->ppi->gf_group.arf_index > -1) {
-    // valid_gm_model_found is initialized to INT32_MAX in the beginning of
-    // every GF group.
-    // Therefore, GM param estimation is always done for all frames until
-    // at least 1 frame each of ARF_UPDATE, INTNL_ARF_UPDATE and LF_UPDATE are
-    // encoded in a GF group For subsequent frames, GM param estimation is
-    // disabled, if no valid models have been found in all the three update
-    // types.
-    is_gm_present = (cpi->ppi->valid_gm_model_found[ARF_UPDATE] != 0) ||
-                    (cpi->ppi->valid_gm_model_found[INTNL_ARF_UPDATE] != 0) ||
-                    (cpi->ppi->valid_gm_model_found[LF_UPDATE] != 0);
-  }
-  return !is_gm_present;
-}
-
-// Prunes reference frames for global motion estimation based on the speed
-// feature 'gm_search_type'.
-static int do_gm_search_logic(SPEED_FEATURES *const sf, int frame) {
-  (void)frame;
-  switch (sf->gm_sf.gm_search_type) {
-    case GM_FULL_SEARCH: return 1;
-    case GM_REDUCED_REF_SEARCH_SKIP_L2_L3:
-      return !(frame == LAST2_FRAME || frame == LAST3_FRAME);
-    case GM_REDUCED_REF_SEARCH_SKIP_L2_L3_ARF2:
-      return !(frame == LAST2_FRAME || frame == LAST3_FRAME ||
-               (frame == ALTREF2_FRAME));
-    case GM_SEARCH_CLOSEST_REFS_ONLY: return 1;
-    case GM_DISABLE_SEARCH: return 0;
-    default: assert(0);
-  }
-  return 1;
-}
-
-// Populates valid reference frames in past/future directions in
-// 'reference_frames' and their count in 'num_ref_frames'.
-static inline void update_valid_ref_frames_for_gm(
-    AV1_COMP *cpi, YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES],
-    FrameDistPair reference_frames[MAX_DIRECTIONS][REF_FRAMES - 1],
-    int *num_ref_frames) {
-  AV1_COMMON *const cm = &cpi->common;
-  int *num_past_ref_frames = &num_ref_frames[0];
-  int *num_future_ref_frames = &num_ref_frames[1];
-  const GF_GROUP *gf_group = &cpi->ppi->gf_group;
-  int ref_pruning_enabled = is_frame_eligible_for_ref_pruning(
-      gf_group, cpi->sf.inter_sf.selective_ref_frame, 1, cpi->gf_frame_index);
-  int cur_frame_gm_disabled = 0;
-  int pyr_lvl = cm->cur_frame->pyramid_level;
-
-  if (cpi->sf.gm_sf.disable_gm_search_based_on_stats) {
-    cur_frame_gm_disabled = disable_gm_search_based_on_stats(cpi);
-  }
-
-  for (int frame = ALTREF_FRAME; frame >= LAST_FRAME; --frame) {
-    const MV_REFERENCE_FRAME ref_frame[2] = { frame, NONE_FRAME };
-    RefCntBuffer *buf = get_ref_frame_buf(cm, frame);
-    const int ref_disabled =
-        !(cpi->ref_frame_flags & av1_ref_frame_flag_list[frame]);
-    ref_buf[frame] = NULL;
-    cm->global_motion[frame] = default_warp_params;
-    // Skip global motion estimation for invalid ref frames
-    if (buf == NULL ||
-        (ref_disabled && cpi->sf.hl_sf.recode_loop != DISALLOW_RECODE)) {
-      continue;
-    } else {
-      ref_buf[frame] = &buf->buf;
-    }
-
-    int prune_ref_frames =
-        ref_pruning_enabled &&
-        prune_ref_by_selective_ref_frame(cpi, NULL, ref_frame,
-                                         cm->cur_frame->ref_display_order_hint);
-    int ref_pyr_lvl = buf->pyramid_level;
-
-    if (ref_buf[frame]->y_crop_width == cpi->source->y_crop_width &&
-        ref_buf[frame]->y_crop_height == cpi->source->y_crop_height &&
-        do_gm_search_logic(&cpi->sf, frame) && !prune_ref_frames &&
-        ref_pyr_lvl <= pyr_lvl && !cur_frame_gm_disabled) {
-      assert(ref_buf[frame] != NULL);
-      const int relative_frame_dist = av1_encoder_get_relative_dist(
-          buf->display_order_hint, cm->cur_frame->display_order_hint);
-      // Populate past and future ref frames.
-      // reference_frames[0][] indicates past direction and
-      // reference_frames[1][] indicates future direction.
-      if (relative_frame_dist == 0) {
-        // Skip global motion estimation for frames at the same nominal instant.
-        // This will generally be either a "real" frame coded against a
-        // temporal filtered version, or a higher spatial layer coded against
-        // a lower spatial layer. In either case, the optimal motion model will
-        // be IDENTITY, so we don't need to search explicitly.
-      } else if (relative_frame_dist < 0) {
-        reference_frames[0][*num_past_ref_frames].distance =
-            abs(relative_frame_dist);
-        reference_frames[0][*num_past_ref_frames].frame = frame;
-        (*num_past_ref_frames)++;
-      } else {
-        reference_frames[1][*num_future_ref_frames].distance =
-            abs(relative_frame_dist);
-        reference_frames[1][*num_future_ref_frames].frame = frame;
-        (*num_future_ref_frames)++;
-      }
-    }
-  }
-}
-
-// Initializes parameters used for computing global motion.
-static inline void setup_global_motion_info_params(AV1_COMP *cpi) {
-  GlobalMotionInfo *const gm_info = &cpi->gm_info;
-  YV12_BUFFER_CONFIG *source = cpi->source;
-
-  gm_info->segment_map_w =
-      (source->y_crop_width + WARP_ERROR_BLOCK - 1) >> WARP_ERROR_BLOCK_LOG;
-  gm_info->segment_map_h =
-      (source->y_crop_height + WARP_ERROR_BLOCK - 1) >> WARP_ERROR_BLOCK_LOG;
-
-  memset(gm_info->reference_frames, -1,
-         sizeof(gm_info->reference_frames[0][0]) * MAX_DIRECTIONS *
-             (REF_FRAMES - 1));
-  av1_zero(gm_info->num_ref_frames);
-
-  // Populate ref_buf for valid ref frames in global motion
-  update_valid_ref_frames_for_gm(cpi, gm_info->ref_buf,
-                                 gm_info->reference_frames,
-                                 gm_info->num_ref_frames);
-
-  // Sort the past and future ref frames in the ascending order of their
-  // distance from the current frame. reference_frames[0] => past direction
-  // and reference_frames[1] => future direction.
-  qsort(gm_info->reference_frames[0], gm_info->num_ref_frames[0],
-        sizeof(gm_info->reference_frames[0][0]), compare_distance);
-  qsort(gm_info->reference_frames[1], gm_info->num_ref_frames[1],
-        sizeof(gm_info->reference_frames[1][0]), compare_distance);
-
-  if (cpi->sf.gm_sf.gm_search_type == GM_SEARCH_CLOSEST_REFS_ONLY) {
-    // Filter down to the nearest two ref frames.
-    // Prefer one past and one future ref over two past refs, even if
-    // the second past ref is closer
-    if (gm_info->num_ref_frames[1] > 0) {
-      gm_info->num_ref_frames[0] = AOMMIN(gm_info->num_ref_frames[0], 1);
-      gm_info->num_ref_frames[1] = AOMMIN(gm_info->num_ref_frames[1], 1);
-    } else {
-      gm_info->num_ref_frames[0] = AOMMIN(gm_info->num_ref_frames[0], 2);
-    }
-  }
-}
-
-// Computes global motion w.r.t. valid reference frames.
-static inline void global_motion_estimation(AV1_COMP *cpi) {
-  GlobalMotionInfo *const gm_info = &cpi->gm_info;
-  GlobalMotionData *gm_data = &cpi->td.gm_data;
-
-// o intuito é pre dizer se posso ou não pular a ferramenta
-
+// flag de build
+// verdadeira inclui no código
+// ou seja, ta com cor, ta verdadeira
 #if WILLIAM_COLLECT_FEATURES
-  struct features_interp_filters features;
-  collect_init(&features);
-
-  // features.filter_idx = filter_idx;
-  // features.bsize = block_size(bsize);
-  // features.skip_pred = skip_pred;
-  // features.num_planes = num_planes;
-  // features.tmp_rs = tmp_rs;
-  // features.min_rd = min_rd;
-  // features.switchable_rate = *switchable_rate;
-  // features.rd = *rd;
-  // features.last_best__as_filters__x_filter = last_best.as_filters.x_filter;
-  // features.last_best__as_filters__y_filter = last_best.as_filters.y_filter;
-  collect_features(&features, cpi);
-#endif  // WILLIAM_COLLECT_FEATURES
-
-#if WILLIAM_COLLECT_FEATURES // quero saber se executou ou não
-  collect_finalize(&features);
-#endif  // WILLIAM_COLLECT_FEATURES
-
-  // Compute global motion w.r.t. past reference frames and future reference
-  // frames
-  for (int dir = 0; dir < MAX_DIRECTIONS; dir++) {
-    if (gm_info->num_ref_frames[dir] > 0)
-      compute_global_motion_for_references(
-          cpi, gm_info->ref_buf, gm_info->reference_frames[dir],
-          gm_info->num_ref_frames[dir], gm_data->motion_models,
-          gm_data->segment_map, gm_info->segment_map_w, gm_info->segment_map_h);
-  }
-}
-
-//flag de build
-//verdadeira inclui no código
-//ou seja, ta com cor, ta verdadeira
-#if WILLIAM_COLLECT_FEATURES
-
 void collect_features(struct features_interp_filters *features,
                       MACROBLOCK *const x, MACROBLOCKD *const xd,
-                      MB_MODE_INFO *const mbmi, RD_STATS *rd_stats,
-                      RD_STATS *rd_stats_luma, const AV1_COMP *const cpi) {
+                      MB_MODE_INFO *const mbmi,
+                      const AV1_COMP *const cpi) {
   // x
   features->x__qindex = x->qindex;
   features->x__delta_qindex = x->delta_qindex;
@@ -487,7 +116,7 @@ void collect_features(struct features_interp_filters *features,
   features->x__palette_pixels = x->palette_pixels;
 
   // x->plane[i]
-  features->x__plane__0__src_diff = *x->plane[0].src_diff;
+  //features->x__plane__0__src_diff = *x->plane[0].src_diff;
   features->x__plane__0__dqcoeff = *x->plane[0].dqcoeff;
   features->x__plane__0__qcoeff = *x->plane[0].qcoeff;
   features->x__plane__0__coeff = *x->plane[0].coeff;
@@ -589,9 +218,9 @@ void collect_features(struct features_interp_filters *features,
 
   // mbmi->interp_filter
   features->mbmi__interp_filters__as_filters__y_filter =
-      mbmi->interp_filters.as_filters.y_filter;
+      interp_filter(mbmi->interp_filters.as_filters.y_filter);
   features->mbmi__interp_filters__as_filters__x_filter =
-      mbmi->interp_filters.as_filters.x_filter;
+      interp_filter(mbmi->interp_filters.as_filters.x_filter);
 
   // mbmi->mv
   features->mbmi__mv__0__as_mv__row = mbmi->mv[0].as_mv.row;
@@ -630,9 +259,9 @@ void collect_features(struct features_interp_filters *features,
 
     // xd->left_mbmi->interp_filter
     features->xd__left_mbmi__interp_filters__as_filters__y_filter =
-        xd->left_mbmi->interp_filters.as_filters.y_filter;
+        interp_filter(xd->left_mbmi->interp_filters.as_filters.y_filter);
     features->xd__left_mbmi__interp_filters__as_filters__x_filter =
-        xd->left_mbmi->interp_filters.as_filters.x_filter;
+        interp_filter(xd->left_mbmi->interp_filters.as_filters.x_filter);
 
     // xd->left_mbmi->mv
     features->xd__left_mbmi__mv__0__as_mv__row = xd->left_mbmi->mv[0].as_mv.row;
@@ -672,9 +301,9 @@ void collect_features(struct features_interp_filters *features,
 
     // xd->above_mbmi->interp_filter
     features->xd__above_mbmi__interp_filters__as_filters__y_filter =
-        xd->above_mbmi->interp_filters.as_filters.y_filter;
+        interp_filter(xd->above_mbmi->interp_filters.as_filters.y_filter);
     features->xd__above_mbmi__interp_filters__as_filters__x_filter =
-        xd->above_mbmi->interp_filters.as_filters.x_filter;
+        interp_filter(xd->above_mbmi->interp_filters.as_filters.x_filter);
 
     // xd->above_mbmi->mv
     features->xd__above_mbmi__mv__0__as_mv__row =
@@ -682,21 +311,29 @@ void collect_features(struct features_interp_filters *features,
     features->xd__above_mbmi__mv__1__as_mv__col =
         xd->above_mbmi->mv[1].as_mv.col;
   }
-  // rd_stats
-  features->rd_stats__rate = rd_stats->rate;
-  features->rd_stats__zero_rate = rd_stats->zero_rate;
-  features->rd_stats__dist = rd_stats->dist;
-  features->rd_stats__rdcost = rd_stats->rdcost;
-  features->rd_stats__sse = rd_stats->sse;
-  features->rd_stats__skip_txfm = rd_stats->skip_txfm;
-
-  // rd_stats_luma
-  //features->rd_stats_luma__rate = rd_stats_luma->rate;
-  //features->rd_stats_luma__zero_rate = rd_stats_luma->zero_rate;
-  //features->rd_stats_luma__dist = rd_stats_luma->dist;
-  //features->rd_stats_luma__rdcost = rd_stats_luma->rdcost;
-  //features->rd_stats_luma__sse = rd_stats_luma->sse;
-  //features->rd_stats_luma__skip_txfm = rd_stats_luma->skip_txfm;
+  // // rd_stats
+  // features->rd_stats__rate = rd_stats->rate;
+  // features->rd_stats__zero_rate = rd_stats->zero_rate;
+  // features->rd_stats__dist = rd_stats->dist;
+  // features->rd_stats__rdcost = rd_stats->rdcost;
+  // features->rd_stats__sse = rd_stats->sse;
+  // features->rd_stats__skip_txfm = rd_stats->skip_txfm;
+  //
+  // // rd_stats_y
+  // features->rd_stats_y__rate = rd_stats_y->rate;
+  // features->rd_stats_y__zero_rate = rd_stats_y->zero_rate;
+  // features->rd_stats_y__dist = rd_stats_y->dist;
+  // features->rd_stats_y__rdcost = rd_stats_y->rdcost;
+  // features->rd_stats_y__sse = rd_stats_y->sse;
+  // features->rd_stats_y__skip_txfm = rd_stats_y->skip_txfm;
+  //
+  // // rd_stats_uv
+  // features->rd_stats_uv__rate = rd_stats_uv->rate;
+  // features->rd_stats_uv__zero_rate = rd_stats_uv->zero_rate;
+  // features->rd_stats_uv__dist = rd_stats_uv->dist;
+  // features->rd_stats_uv__rdcost = rd_stats_uv->rdcost;
+  // features->rd_stats_uv__sse = rd_stats_uv->sse;
+  // features->rd_stats_uv__skip_txfm = rd_stats_uv->skip_txfm;
 
   // cpi
   features->cpi__skip_tpl_setup_stats = cpi->skip_tpl_setup_stats;
@@ -1375,8 +1012,441 @@ void collect_features(struct features_interp_filters *features,
       cpi->twopass_frame.stats_in->log_intra_error;
   features->cpi__twopass_frame__stats_in__log_coded_error =
       cpi->twopass_frame.stats_in->log_coded_error;
+
+  // // tile_data
+  // features->tile_data__abs_sum_level = tile_data->abs_sum_level;
+  // features->tile_data__allow_update_cdf = tile_data->allow_update_cdf;
+  //
+  // // tile_data->tile_info
+  //
+  // features->tile_data__tile_info__mi_row_start =
+  //     tile_data->tile_info.mi_row_start;
+  // features->tile_data__tile_info__mi_row_end = tile_data->tile_info.mi_row_end;
+  // features->tile_data__tile_info__mi_col_start =
+  //     tile_data->tile_info.mi_col_start;
+  // features->tile_data__tile_info__mi_col_end = tile_data->tile_info.mi_col_end;
+  // features->tile_data__tile_info__tile_row = tile_data->tile_info.tile_row;
+  // features->tile_data__tile_info__tile_col = tile_data->tile_info.tile_col;
+  //
+  // // tile_data->firstpass_top_mv
+  // features->tile_data__firstpass_top_mv__row = tile_data->firstpass_top_mv.row;
+  // features->tile_data__firstpass_top_mv__col = tile_data->firstpass_top_mv.col;
+
+  // args
+  // features->args__ref_frame_cost = args->ref_frame_cost;
+  // features->args__single_comp_cost = args->single_comp_cost;
+  // features->args__skip_ifs = args->skip_ifs;
+  // features->args__start_mv_cnt = args->start_mv_cnt;
+  // features->args__interp_filter_stats_idx = args->interp_filter_stats_idx;
+  // features->args__wedge_index = args->wedge_index;
+  // features->args__wedge_sign = args->wedge_sign;
+  // features->args__diffwtd_index = args->diffwtd_index;
+  // features->args__best_pred_sse = args->best_pred_sse;
 }
-#endif  // WILLIAM_PREDICT_FEATURES
+#endif  // WILLIAM_COLLECT_FEATURES
+
+// For the given reference frame, computes the global motion parameters for
+// different motion models and finds the best.
+static inline void compute_global_motion_for_ref_frame(
+    AV1_COMP *cpi, struct aom_internal_error_info *error_info,
+    YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES], int frame,
+    MotionModel *motion_models, uint8_t *segment_map, const int segment_map_w,
+    const int segment_map_h, const WarpedMotionParams *ref_params) {
+  AV1_COMMON *const cm = &cpi->common;
+  MACROBLOCKD *const xd = &cpi->td.mb.e_mbd;
+  int src_width = cpi->source->y_crop_width;
+  int src_height = cpi->source->y_crop_height;
+  int src_stride = cpi->source->y_stride;
+  assert(ref_buf[frame] != NULL);
+  int bit_depth = cpi->common.seq_params->bit_depth;
+  GlobalMotionMethod global_motion_method = default_global_motion_method;
+  int downsample_level = cpi->sf.gm_sf.downsample_level;
+  int num_refinements = cpi->sf.gm_sf.num_refinement_steps;
+  int gm_erroradv_tr_level = cpi->sf.gm_sf.gm_erroradv_tr_level;
+  bool mem_alloc_failed = false;
+
+  assert(gm_erroradv_tr_level < 3);
+  // Select the best model based on fractional error reduction.
+  // By initializing this to erroradv_tr, the same logic which is used to
+  // select the best model will automatically filter out any model which
+  // doesn't meet the required quality threshold
+
+  // aqui é bem onde o william mexeu no tcc dele, o ideal seria que fosse niveis
+  // acima disso
+  double best_erroradv = erroradv_tr[gm_erroradv_tr_level];
+  for (TransformationType model = FIRST_GLOBAL_TRANS_TYPE;
+       model <= LAST_GLOBAL_TRANS_TYPE; ++model) {
+    // o intuito é pre dizer se posso ou não pular a ferramenta
+
+#if WILLIAM_COLLECT_FEATURES
+    struct features_interp_filters features;
+    collect_init(&features);
+
+    const AV1_COMMON *const cm = &cpi->common;
+    const int num_planes = av1_num_planes(cm);
+    MB_MODE_INFO *mbmi = xd->mi[0];
+    MACROBLOCK *x = &cpi->td.mb;
+
+    // features.filter_idx = filter_idx;
+    // features.bsize = block_size(bsize);
+    // features.skip_pred = skip_pred;
+    // features.num_planes = num_planes;
+    // features.tmp_rs = tmp_rs;
+    // features.min_rd = min_rd;
+    // features.switchable_rate = *switchable_rate;
+    // features.rd = *rd;
+    // features.last_best__as_filters__x_filter = last_best.as_filters.x_filter;
+    // features.last_best__as_filters__y_filter = last_best.as_filters.y_filter;
+    collect_features(&features, x, xd, mbmi, cpi);
+#endif  // WILLIAM_COLLECT_FEATURES
+
+#if WILLIAM_COLLECT_FEATURES  // quero saber se executou ou não
+    collect_finalize(&features);
+#endif  // WILLIAM_COLLECT_FEATURES
+
+    // da pra coletar as features aqui
+    // varios lugares tem continue, ou seja, nao ta executando a ferramenta, ta
+    // pulando, da pra finalizar a coleta em todos os continues e dai dizer que
+    // o skip foi 1 e nao foi usada uma opção é coletar elas aqui dentro, tendo
+    // acesso se pulou ou não, mas eu também tenho acesso as com mais nível no
+    // topo e qndo o modelo estiver treinado eu posso aplicar ele no topo e pula
+    // arvore e pular certas coisas se eu coletar aqui e pular aqui, to
+    // executando tudo acima e pulando oq ta abaixo mas se eu treinar aqui e
+    // pular la em cima, vou pular tudo oq ta acima e abaixo
+
+    if (!aom_compute_global_motion(model, cpi->source, ref_buf[frame],
+                                   bit_depth, global_motion_method,
+                                   downsample_level, motion_models,
+                                   RANSAC_NUM_MOTIONS, &mem_alloc_failed)) {
+      if (mem_alloc_failed) {
+        aom_internal_error(error_info, AOM_CODEC_MEM_ERROR,
+                           "Failed to allocate global motion buffers");
+      }
+      features.discard = 1;
+      collect_finalize(&features);
+      continue;
+    }
+
+    for (int i = 0; i < RANSAC_NUM_MOTIONS; ++i) {
+      if (motion_models[i].num_inliers == 0) {
+        features.discard = 1;
+        collect_finalize(&features);
+        continue;
+      }
+
+      WarpedMotionParams tmp_wm_params;
+      av1_convert_model_to_params(motion_models[i].params, &tmp_wm_params);
+
+      // Check that the generated model is warp-able
+      if (!av1_get_shear_params(&tmp_wm_params)) {
+        features.discard = 1;
+        collect_finalize(&features);
+        continue;
+      }
+
+      // Skip models that we won't use (IDENTITY or TRANSLATION)
+      //
+      // For IDENTITY type models, we don't need to evaluate anything because
+      // all the following logic is effectively comparing the estimated model
+      // to an identity model.
+      //
+      // For TRANSLATION type global motion models, gm_get_motion_vector() gives
+      // the wrong motion vector (see comments in that function for details).
+      // As translation-type models do not give much gain, we can avoid this bug
+      // by never choosing a TRANSLATION type model
+      if (tmp_wm_params.wmtype <= TRANSLATION) {
+        features.discard = 1;
+        collect_finalize(&features);
+        continue;
+      }
+
+      av1_compute_feature_segmentation_map(
+          segment_map, segment_map_w, segment_map_h, motion_models[i].inliers,
+          motion_models[i].num_inliers);
+
+      int64_t ref_frame_error = av1_segmented_frame_error(
+          is_cur_buf_hbd(xd), xd->bd, ref_buf[frame]->y_buffer,
+          ref_buf[frame]->y_stride, cpi->source->y_buffer, src_stride,
+          src_width, src_height, segment_map, segment_map_w);
+
+      if (ref_frame_error == 0) {
+        features.discard = 1;
+        collect_finalize(&features);
+        continue;
+      }
+
+      // aqui é onde ele pula, da pra tentar pular o proprio compute motion
+      // preciso entender qndo pular
+      // eu nao quero prever se vai dar erro, quero prever se é ruim
+
+      const int64_t warp_error = av1_refine_integerized_param(
+          &tmp_wm_params, tmp_wm_params.wmtype, is_cur_buf_hbd(xd), xd->bd,
+          ref_buf[frame]->y_buffer, ref_buf[frame]->y_crop_width,
+          ref_buf[frame]->y_crop_height, ref_buf[frame]->y_stride,
+          cpi->source->y_buffer, src_width, src_height, src_stride,
+          num_refinements, ref_frame_error, segment_map, segment_map_w,
+          erroradv_tr[gm_erroradv_tr_level]);
+
+      // av1_refine_integerized_param() can return a simpler model type than
+      // its input, so re-check model type here
+      if (tmp_wm_params.wmtype <= TRANSLATION) {
+        features.discard = 1;
+        collect_finalize(&features);
+        continue;
+      }
+
+      double erroradvantage = (double)warp_error / ref_frame_error;
+
+      // Check that the model signaling cost is not too high
+      if (!av1_is_enough_erroradvantage(
+              erroradvantage,
+              gm_get_params_cost(&tmp_wm_params, ref_params,
+                                 cm->features.allow_high_precision_mv),
+              erroradv_tr[gm_erroradv_tr_level])) {
+        features.discard = 1;
+        collect_finalize(&features);
+        continue;
+      }
+
+      // se aqui for sim, a ferramenta foi usada
+      // aqui dentro é um bom lugar pra dizer que foi usado e colocar skip 0
+
+      if (erroradvantage < best_erroradv) {
+        // da pra colocar aqui o skip e dizer que a ferramenta foi selecionada
+        // mas o ideal seria até fora disso e nem entrar no for
+        // meu modelo precisa prever qual vai ser a decisão la na frente
+        best_erroradv = erroradvantage;
+        // Save the wm_params modified by
+        // av1_refine_integerized_param() rather than motion index to
+        // avoid rerunning refine() below.
+        memcpy(&(cm->global_motion[frame]), &tmp_wm_params,
+               sizeof(WarpedMotionParams));
+        features.discard = 0;
+        collect_finalize(&features);
+      }
+    }
+  }
+}
+
+// Computes global motion for the given reference frame.
+void av1_compute_gm_for_valid_ref_frames(
+    AV1_COMP *cpi, struct aom_internal_error_info *error_info,
+    YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES], int frame,
+    MotionModel *motion_models, uint8_t *segment_map, int segment_map_w,
+    int segment_map_h) {
+  AV1_COMMON *const cm = &cpi->common;
+  const WarpedMotionParams *ref_params =
+      cm->prev_frame ? &cm->prev_frame->global_motion[frame]
+                     : &default_warp_params;
+
+  compute_global_motion_for_ref_frame(cpi, error_info, ref_buf, frame,
+                                      motion_models, segment_map, segment_map_w,
+                                      segment_map_h, ref_params);
+}
+
+// Loops over valid reference frames and computes global motion estimation.
+static inline void compute_global_motion_for_references(
+    AV1_COMP *cpi, YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES],
+    FrameDistPair reference_frame[REF_FRAMES - 1], int num_ref_frames,
+    MotionModel *motion_models, uint8_t *segment_map, const int segment_map_w,
+    const int segment_map_h) {
+  AV1_COMMON *const cm = &cpi->common;
+  struct aom_internal_error_info *const error_info =
+      cpi->td.mb.e_mbd.error_info;
+  // Compute global motion w.r.t. reference frames starting from the nearest ref
+  // frame in a given direction.
+  for (int frame = 0; frame < num_ref_frames; frame++) {
+    int ref_frame = reference_frame[frame].frame;
+    av1_compute_gm_for_valid_ref_frames(cpi, error_info, ref_buf, ref_frame,
+                                        motion_models, segment_map,
+                                        segment_map_w, segment_map_h);
+    // If global motion w.r.t. current ref frame is
+    // INVALID/TRANSLATION/IDENTITY, skip the evaluation of global motion w.r.t
+    // the remaining ref frames in that direction.
+    if (cpi->sf.gm_sf.prune_ref_frame_for_gm_search &&
+        cm->global_motion[ref_frame].wmtype <= TRANSLATION)
+      break;
+  }
+}
+
+// Compares the distance in 'a' and 'b'. Returns 1 if the frame corresponding to
+// 'a' is farther, -1 if the frame corresponding to 'b' is farther, 0 otherwise.
+static int compare_distance(const void *a, const void *b) {
+  const int diff =
+      ((FrameDistPair *)a)->distance - ((FrameDistPair *)b)->distance;
+  if (diff > 0)
+    return 1;
+  else if (diff < 0)
+    return -1;
+  return 0;
+}
+
+static int disable_gm_search_based_on_stats(const AV1_COMP *const cpi) {
+  int is_gm_present = 1;
+
+  // Check number of GM models only in GF groups with ARF frames. GM param
+  // estimation is always done in the case of GF groups with no ARF frames (flat
+  // gops)
+  if (cpi->ppi->gf_group.arf_index > -1) {
+    // valid_gm_model_found is initialized to INT32_MAX in the beginning of
+    // every GF group.
+    // Therefore, GM param estimation is always done for all frames until
+    // at least 1 frame each of ARF_UPDATE, INTNL_ARF_UPDATE and LF_UPDATE are
+    // encoded in a GF group For subsequent frames, GM param estimation is
+    // disabled, if no valid models have been found in all the three update
+    // types.
+    is_gm_present = (cpi->ppi->valid_gm_model_found[ARF_UPDATE] != 0) ||
+                    (cpi->ppi->valid_gm_model_found[INTNL_ARF_UPDATE] != 0) ||
+                    (cpi->ppi->valid_gm_model_found[LF_UPDATE] != 0);
+  }
+  return !is_gm_present;
+}
+
+// Prunes reference frames for global motion estimation based on the speed
+// feature 'gm_search_type'.
+static int do_gm_search_logic(SPEED_FEATURES *const sf, int frame) {
+  (void)frame;
+  switch (sf->gm_sf.gm_search_type) {
+    case GM_FULL_SEARCH: return 1;
+    case GM_REDUCED_REF_SEARCH_SKIP_L2_L3:
+      return !(frame == LAST2_FRAME || frame == LAST3_FRAME);
+    case GM_REDUCED_REF_SEARCH_SKIP_L2_L3_ARF2:
+      return !(frame == LAST2_FRAME || frame == LAST3_FRAME ||
+               (frame == ALTREF2_FRAME));
+    case GM_SEARCH_CLOSEST_REFS_ONLY: return 1;
+    case GM_DISABLE_SEARCH: return 0;
+    default: assert(0);
+  }
+  return 1;
+}
+
+// Populates valid reference frames in past/future directions in
+// 'reference_frames' and their count in 'num_ref_frames'.
+static inline void update_valid_ref_frames_for_gm(
+    AV1_COMP *cpi, YV12_BUFFER_CONFIG *ref_buf[REF_FRAMES],
+    FrameDistPair reference_frames[MAX_DIRECTIONS][REF_FRAMES - 1],
+    int *num_ref_frames) {
+  AV1_COMMON *const cm = &cpi->common;
+  int *num_past_ref_frames = &num_ref_frames[0];
+  int *num_future_ref_frames = &num_ref_frames[1];
+  const GF_GROUP *gf_group = &cpi->ppi->gf_group;
+  int ref_pruning_enabled = is_frame_eligible_for_ref_pruning(
+      gf_group, cpi->sf.inter_sf.selective_ref_frame, 1, cpi->gf_frame_index);
+  int cur_frame_gm_disabled = 0;
+  int pyr_lvl = cm->cur_frame->pyramid_level;
+
+  if (cpi->sf.gm_sf.disable_gm_search_based_on_stats) {
+    cur_frame_gm_disabled = disable_gm_search_based_on_stats(cpi);
+  }
+
+  for (int frame = ALTREF_FRAME; frame >= LAST_FRAME; --frame) {
+    const MV_REFERENCE_FRAME ref_frame[2] = { frame, NONE_FRAME };
+    RefCntBuffer *buf = get_ref_frame_buf(cm, frame);
+    const int ref_disabled =
+        !(cpi->ref_frame_flags & av1_ref_frame_flag_list[frame]);
+    ref_buf[frame] = NULL;
+    cm->global_motion[frame] = default_warp_params;
+    // Skip global motion estimation for invalid ref frames
+    if (buf == NULL ||
+        (ref_disabled && cpi->sf.hl_sf.recode_loop != DISALLOW_RECODE)) {
+      continue;
+    } else {
+      ref_buf[frame] = &buf->buf;
+    }
+
+    int prune_ref_frames =
+        ref_pruning_enabled &&
+        prune_ref_by_selective_ref_frame(cpi, NULL, ref_frame,
+                                         cm->cur_frame->ref_display_order_hint);
+    int ref_pyr_lvl = buf->pyramid_level;
+
+    if (ref_buf[frame]->y_crop_width == cpi->source->y_crop_width &&
+        ref_buf[frame]->y_crop_height == cpi->source->y_crop_height &&
+        do_gm_search_logic(&cpi->sf, frame) && !prune_ref_frames &&
+        ref_pyr_lvl <= pyr_lvl && !cur_frame_gm_disabled) {
+      assert(ref_buf[frame] != NULL);
+      const int relative_frame_dist = av1_encoder_get_relative_dist(
+          buf->display_order_hint, cm->cur_frame->display_order_hint);
+      // Populate past and future ref frames.
+      // reference_frames[0][] indicates past direction and
+      // reference_frames[1][] indicates future direction.
+      if (relative_frame_dist == 0) {
+        // Skip global motion estimation for frames at the same nominal instant.
+        // This will generally be either a "real" frame coded against a
+        // temporal filtered version, or a higher spatial layer coded against
+        // a lower spatial layer. In either case, the optimal motion model will
+        // be IDENTITY, so we don't need to search explicitly.
+      } else if (relative_frame_dist < 0) {
+        reference_frames[0][*num_past_ref_frames].distance =
+            abs(relative_frame_dist);
+        reference_frames[0][*num_past_ref_frames].frame = frame;
+        (*num_past_ref_frames)++;
+      } else {
+        reference_frames[1][*num_future_ref_frames].distance =
+            abs(relative_frame_dist);
+        reference_frames[1][*num_future_ref_frames].frame = frame;
+        (*num_future_ref_frames)++;
+      }
+    }
+  }
+}
+
+// Initializes parameters used for computing global motion.
+static inline void setup_global_motion_info_params(AV1_COMP *cpi) {
+  GlobalMotionInfo *const gm_info = &cpi->gm_info;
+  YV12_BUFFER_CONFIG *source = cpi->source;
+
+  gm_info->segment_map_w =
+      (source->y_crop_width + WARP_ERROR_BLOCK - 1) >> WARP_ERROR_BLOCK_LOG;
+  gm_info->segment_map_h =
+      (source->y_crop_height + WARP_ERROR_BLOCK - 1) >> WARP_ERROR_BLOCK_LOG;
+
+  memset(gm_info->reference_frames, -1,
+         sizeof(gm_info->reference_frames[0][0]) * MAX_DIRECTIONS *
+             (REF_FRAMES - 1));
+  av1_zero(gm_info->num_ref_frames);
+
+  // Populate ref_buf for valid ref frames in global motion
+  update_valid_ref_frames_for_gm(cpi, gm_info->ref_buf,
+                                 gm_info->reference_frames,
+                                 gm_info->num_ref_frames);
+
+  // Sort the past and future ref frames in the ascending order of their
+  // distance from the current frame. reference_frames[0] => past direction
+  // and reference_frames[1] => future direction.
+  qsort(gm_info->reference_frames[0], gm_info->num_ref_frames[0],
+        sizeof(gm_info->reference_frames[0][0]), compare_distance);
+  qsort(gm_info->reference_frames[1], gm_info->num_ref_frames[1],
+        sizeof(gm_info->reference_frames[1][0]), compare_distance);
+
+  if (cpi->sf.gm_sf.gm_search_type == GM_SEARCH_CLOSEST_REFS_ONLY) {
+    // Filter down to the nearest two ref frames.
+    // Prefer one past and one future ref over two past refs, even if
+    // the second past ref is closer
+    if (gm_info->num_ref_frames[1] > 0) {
+      gm_info->num_ref_frames[0] = AOMMIN(gm_info->num_ref_frames[0], 1);
+      gm_info->num_ref_frames[1] = AOMMIN(gm_info->num_ref_frames[1], 1);
+    } else {
+      gm_info->num_ref_frames[0] = AOMMIN(gm_info->num_ref_frames[0], 2);
+    }
+  }
+}
+
+// Computes global motion w.r.t. valid reference frames.
+static inline void global_motion_estimation(AV1_COMP *cpi) {
+  GlobalMotionInfo *const gm_info = &cpi->gm_info;
+  GlobalMotionData *gm_data = &cpi->td.gm_data;
+
+  // Compute global motion w.r.t. past reference frames and future reference
+  // frames
+  for (int dir = 0; dir < MAX_DIRECTIONS; dir++) {
+    if (gm_info->num_ref_frames[dir] > 0)
+      compute_global_motion_for_references(
+          cpi, gm_info->ref_buf, gm_info->reference_frames[dir],
+          gm_info->num_ref_frames[dir], gm_data->motion_models,
+          gm_data->segment_map, gm_info->segment_map_w, gm_info->segment_map_h);
+  }
+}
 
 // Global motion estimation for the current frame is computed.This computation
 // happens once per frame and the winner motion model parameters are stored in
