@@ -1,0 +1,1050 @@
+Task started in Tue 17 Nov 2026 03:14:14 PM -03
+Script PID: 2451077
+
+24 cpus available
+
+Tasks on scripts/train.txt:
+-- Task "1" -- /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq20.webm /dados/videos/144p/akiyo_qcif.yuv > /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "2" -- /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq32.webm /dados/videos/144p/akiyo_qcif.yuv > /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "3" -- /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq43.webm /dados/videos/144p/akiyo_qcif.yuv > /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "4" -- /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq55.webm /dados/videos/144p/akiyo_qcif.yuv > /home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "5" -- /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq20.webm /dados/videos/144p/bridge-close_qcif.yuv > /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "6" -- /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq32.webm /dados/videos/144p/bridge-close_qcif.yuv > /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "7" -- /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq43.webm /dados/videos/144p/bridge-close_qcif.yuv > /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "8" -- /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq55.webm /dados/videos/144p/bridge-close_qcif.yuv > /home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "9" -- /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq20.webm /dados/videos/144p/bridge-far_qcif.yuv > /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "10" -- /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq32.webm /dados/videos/144p/bridge-far_qcif.yuv > /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "11" -- /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq43.webm /dados/videos/144p/bridge-far_qcif.yuv > /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "12" -- /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq55.webm /dados/videos/144p/bridge-far_qcif.yuv > /home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "13" -- /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq20.webm /dados/videos/144p/carphone_qcif.yuv > /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "14" -- /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq32.webm /dados/videos/144p/carphone_qcif.yuv > /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "15" -- /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq43.webm /dados/videos/144p/carphone_qcif.yuv > /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "16" -- /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq55.webm /dados/videos/144p/carphone_qcif.yuv > /home/lbraga/results/collect_features/carphone_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "17" -- /home/lbraga/results/collect_features/claire_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/claire_qcif/collect_features/cq20.webm /dados/videos/144p/claire_qcif.yuv > /home/lbraga/results/collect_features/claire_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "18" -- /home/lbraga/results/collect_features/claire_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/claire_qcif/collect_features/cq32.webm /dados/videos/144p/claire_qcif.yuv > /home/lbraga/results/collect_features/claire_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "19" -- /home/lbraga/results/collect_features/claire_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/claire_qcif/collect_features/cq43.webm /dados/videos/144p/claire_qcif.yuv > /home/lbraga/results/collect_features/claire_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "20" -- /home/lbraga/results/collect_features/claire_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/claire_qcif/collect_features/cq55.webm /dados/videos/144p/claire_qcif.yuv > /home/lbraga/results/collect_features/claire_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "21" -- /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq20.webm /dados/videos/144p/coastguard_qcif.yuv > /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "22" -- /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq32.webm /dados/videos/144p/coastguard_qcif.yuv > /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "23" -- /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq43.webm /dados/videos/144p/coastguard_qcif.yuv > /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "24" -- /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq55.webm /dados/videos/144p/coastguard_qcif.yuv > /home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "25" -- /home/lbraga/results/collect_features/container_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/container_qcif/collect_features/cq20.webm /dados/videos/144p/container_qcif.yuv > /home/lbraga/results/collect_features/container_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "26" -- /home/lbraga/results/collect_features/container_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/container_qcif/collect_features/cq32.webm /dados/videos/144p/container_qcif.yuv > /home/lbraga/results/collect_features/container_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "27" -- /home/lbraga/results/collect_features/container_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/container_qcif/collect_features/cq43.webm /dados/videos/144p/container_qcif.yuv > /home/lbraga/results/collect_features/container_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "28" -- /home/lbraga/results/collect_features/container_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/container_qcif/collect_features/cq55.webm /dados/videos/144p/container_qcif.yuv > /home/lbraga/results/collect_features/container_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "29" -- /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq20.webm /dados/videos/144p/grandma_qcif.yuv > /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "30" -- /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq32.webm /dados/videos/144p/grandma_qcif.yuv > /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "31" -- /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq43.webm /dados/videos/144p/grandma_qcif.yuv > /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "32" -- /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq55.webm /dados/videos/144p/grandma_qcif.yuv > /home/lbraga/results/collect_features/grandma_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "33" -- /home/lbraga/results/collect_features/hall_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/hall_qcif/collect_features/cq20.webm /dados/videos/144p/hall_qcif.yuv > /home/lbraga/results/collect_features/hall_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "34" -- /home/lbraga/results/collect_features/hall_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/hall_qcif/collect_features/cq32.webm /dados/videos/144p/hall_qcif.yuv > /home/lbraga/results/collect_features/hall_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "35" -- /home/lbraga/results/collect_features/hall_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/hall_qcif/collect_features/cq43.webm /dados/videos/144p/hall_qcif.yuv > /home/lbraga/results/collect_features/hall_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "36" -- /home/lbraga/results/collect_features/hall_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/hall_qcif/collect_features/cq55.webm /dados/videos/144p/hall_qcif.yuv > /home/lbraga/results/collect_features/hall_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "37" -- /home/lbraga/results/collect_features/highway_qcif/collect_features/cq20.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/highway_qcif/collect_features/cq20.webm /dados/videos/144p/highway_qcif.yuv > /home/lbraga/results/collect_features/highway_qcif/collect_features/cq20.log 2>&1 &
+
+-- Task "38" -- /home/lbraga/results/collect_features/highway_qcif/collect_features/cq32.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/highway_qcif/collect_features/cq32.webm /dados/videos/144p/highway_qcif.yuv > /home/lbraga/results/collect_features/highway_qcif/collect_features/cq32.log 2>&1 &
+
+-- Task "39" -- /home/lbraga/results/collect_features/highway_qcif/collect_features/cq43.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/highway_qcif/collect_features/cq43.webm /dados/videos/144p/highway_qcif.yuv > /home/lbraga/results/collect_features/highway_qcif/collect_features/cq43.log 2>&1 &
+
+-- Task "40" -- /home/lbraga/results/collect_features/highway_qcif/collect_features/cq55.log
+builds/collect_features/aomenc -w 176 -h 144 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/highway_qcif/collect_features/cq55.webm /dados/videos/144p/highway_qcif.yuv > /home/lbraga/results/collect_features/highway_qcif/collect_features/cq55.log 2>&1 &
+
+-- Task "41" -- /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq20.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq20.webm /dados/videos/240p/BasketballPass_416x240_50.yuv > /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq20.log 2>&1 &
+
+-- Task "42" -- /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq32.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq32.webm /dados/videos/240p/BasketballPass_416x240_50.yuv > /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq32.log 2>&1 &
+
+-- Task "43" -- /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq43.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq43.webm /dados/videos/240p/BasketballPass_416x240_50.yuv > /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq43.log 2>&1 &
+
+-- Task "44" -- /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq55.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq55.webm /dados/videos/240p/BasketballPass_416x240_50.yuv > /home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq55.log 2>&1 &
+
+-- Task "45" -- /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq20.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq20.webm /dados/videos/240p/BlowingBubbles_416x240_50.yuv > /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq20.log 2>&1 &
+
+-- Task "46" -- /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq32.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq32.webm /dados/videos/240p/BlowingBubbles_416x240_50.yuv > /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq32.log 2>&1 &
+
+-- Task "47" -- /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq43.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq43.webm /dados/videos/240p/BlowingBubbles_416x240_50.yuv > /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq43.log 2>&1 &
+
+-- Task "48" -- /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq55.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq55.webm /dados/videos/240p/BlowingBubbles_416x240_50.yuv > /home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq55.log 2>&1 &
+
+-- Task "49" -- /home/lbraga/results/collect_features/foreman_cif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/foreman_cif/collect_features/cq20.webm /dados/videos/240p/foreman_cif.y4m > /home/lbraga/results/collect_features/foreman_cif/collect_features/cq20.log 2>&1 &
+
+-- Task "50" -- /home/lbraga/results/collect_features/foreman_cif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/foreman_cif/collect_features/cq32.webm /dados/videos/240p/foreman_cif.y4m > /home/lbraga/results/collect_features/foreman_cif/collect_features/cq32.log 2>&1 &
+
+-- Task "51" -- /home/lbraga/results/collect_features/foreman_cif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/foreman_cif/collect_features/cq43.webm /dados/videos/240p/foreman_cif.y4m > /home/lbraga/results/collect_features/foreman_cif/collect_features/cq43.log 2>&1 &
+
+-- Task "52" -- /home/lbraga/results/collect_features/foreman_cif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/foreman_cif/collect_features/cq55.webm /dados/videos/240p/foreman_cif.y4m > /home/lbraga/results/collect_features/foreman_cif/collect_features/cq55.log 2>&1 &
+
+-- Task "53" -- /home/lbraga/results/collect_features/garden_sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/garden_sif/collect_features/cq20.webm /dados/videos/240p/garden_sif.y4m > /home/lbraga/results/collect_features/garden_sif/collect_features/cq20.log 2>&1 &
+
+-- Task "54" -- /home/lbraga/results/collect_features/garden_sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/garden_sif/collect_features/cq32.webm /dados/videos/240p/garden_sif.y4m > /home/lbraga/results/collect_features/garden_sif/collect_features/cq32.log 2>&1 &
+
+-- Task "55" -- /home/lbraga/results/collect_features/garden_sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/garden_sif/collect_features/cq43.webm /dados/videos/240p/garden_sif.y4m > /home/lbraga/results/collect_features/garden_sif/collect_features/cq43.log 2>&1 &
+
+-- Task "56" -- /home/lbraga/results/collect_features/garden_sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/garden_sif/collect_features/cq55.webm /dados/videos/240p/garden_sif.y4m > /home/lbraga/results/collect_features/garden_sif/collect_features/cq55.log 2>&1 &
+
+-- Task "57" -- /home/lbraga/results/collect_features/husky_cif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/husky_cif/collect_features/cq20.webm /dados/videos/240p/husky_cif.y4m > /home/lbraga/results/collect_features/husky_cif/collect_features/cq20.log 2>&1 &
+
+-- Task "58" -- /home/lbraga/results/collect_features/husky_cif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/husky_cif/collect_features/cq32.webm /dados/videos/240p/husky_cif.y4m > /home/lbraga/results/collect_features/husky_cif/collect_features/cq32.log 2>&1 &
+
+-- Task "59" -- /home/lbraga/results/collect_features/husky_cif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/husky_cif/collect_features/cq43.webm /dados/videos/240p/husky_cif.y4m > /home/lbraga/results/collect_features/husky_cif/collect_features/cq43.log 2>&1 &
+
+-- Task "60" -- /home/lbraga/results/collect_features/husky_cif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 288 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/husky_cif/collect_features/cq55.webm /dados/videos/240p/husky_cif.y4m > /home/lbraga/results/collect_features/husky_cif/collect_features/cq55.log 2>&1 &
+
+-- Task "61" -- /home/lbraga/results/collect_features/mobile_sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_sif/collect_features/cq20.webm /dados/videos/240p/mobile_sif.y4m > /home/lbraga/results/collect_features/mobile_sif/collect_features/cq20.log 2>&1 &
+
+-- Task "62" -- /home/lbraga/results/collect_features/mobile_sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_sif/collect_features/cq32.webm /dados/videos/240p/mobile_sif.y4m > /home/lbraga/results/collect_features/mobile_sif/collect_features/cq32.log 2>&1 &
+
+-- Task "63" -- /home/lbraga/results/collect_features/mobile_sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_sif/collect_features/cq43.webm /dados/videos/240p/mobile_sif.y4m > /home/lbraga/results/collect_features/mobile_sif/collect_features/cq43.log 2>&1 &
+
+-- Task "64" -- /home/lbraga/results/collect_features/mobile_sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_sif/collect_features/cq55.webm /dados/videos/240p/mobile_sif.y4m > /home/lbraga/results/collect_features/mobile_sif/collect_features/cq55.log 2>&1 &
+
+-- Task "65" -- /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq20.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq20.webm /dados/videos/240p/RaceHorses_416x240_30.yuv > /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq20.log 2>&1 &
+
+-- Task "66" -- /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq32.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq32.webm /dados/videos/240p/RaceHorses_416x240_30.yuv > /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq32.log 2>&1 &
+
+-- Task "67" -- /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq43.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq43.webm /dados/videos/240p/RaceHorses_416x240_30.yuv > /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq43.log 2>&1 &
+
+-- Task "68" -- /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq55.log
+builds/collect_features/aomenc -w 416 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq55.webm /dados/videos/240p/RaceHorses_416x240_30.yuv > /home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq55.log 2>&1 &
+
+-- Task "69" -- /home/lbraga/results/collect_features/stefan_sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/stefan_sif/collect_features/cq20.webm /dados/videos/240p/stefan_sif.y4m > /home/lbraga/results/collect_features/stefan_sif/collect_features/cq20.log 2>&1 &
+
+-- Task "70" -- /home/lbraga/results/collect_features/stefan_sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/stefan_sif/collect_features/cq32.webm /dados/videos/240p/stefan_sif.y4m > /home/lbraga/results/collect_features/stefan_sif/collect_features/cq32.log 2>&1 &
+
+-- Task "71" -- /home/lbraga/results/collect_features/stefan_sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/stefan_sif/collect_features/cq43.webm /dados/videos/240p/stefan_sif.y4m > /home/lbraga/results/collect_features/stefan_sif/collect_features/cq43.log 2>&1 &
+
+-- Task "72" -- /home/lbraga/results/collect_features/stefan_sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/stefan_sif/collect_features/cq55.webm /dados/videos/240p/stefan_sif.y4m > /home/lbraga/results/collect_features/stefan_sif/collect_features/cq55.log 2>&1 &
+
+-- Task "73" -- /home/lbraga/results/collect_features/tennis_sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tennis_sif/collect_features/cq20.webm /dados/videos/240p/tennis_sif.y4m > /home/lbraga/results/collect_features/tennis_sif/collect_features/cq20.log 2>&1 &
+
+-- Task "74" -- /home/lbraga/results/collect_features/tennis_sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tennis_sif/collect_features/cq32.webm /dados/videos/240p/tennis_sif.y4m > /home/lbraga/results/collect_features/tennis_sif/collect_features/cq32.log 2>&1 &
+
+-- Task "75" -- /home/lbraga/results/collect_features/tennis_sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tennis_sif/collect_features/cq43.webm /dados/videos/240p/tennis_sif.y4m > /home/lbraga/results/collect_features/tennis_sif/collect_features/cq43.log 2>&1 &
+
+-- Task "76" -- /home/lbraga/results/collect_features/tennis_sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tennis_sif/collect_features/cq55.webm /dados/videos/240p/tennis_sif.y4m > /home/lbraga/results/collect_features/tennis_sif/collect_features/cq55.log 2>&1 &
+
+-- Task "77" -- /home/lbraga/results/collect_features/tt_sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tt_sif/collect_features/cq20.webm /dados/videos/240p/tt_sif.y4m > /home/lbraga/results/collect_features/tt_sif/collect_features/cq20.log 2>&1 &
+
+-- Task "78" -- /home/lbraga/results/collect_features/tt_sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tt_sif/collect_features/cq32.webm /dados/videos/240p/tt_sif.y4m > /home/lbraga/results/collect_features/tt_sif/collect_features/cq32.log 2>&1 &
+
+-- Task "79" -- /home/lbraga/results/collect_features/tt_sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tt_sif/collect_features/cq43.webm /dados/videos/240p/tt_sif.y4m > /home/lbraga/results/collect_features/tt_sif/collect_features/cq43.log 2>&1 &
+
+-- Task "80" -- /home/lbraga/results/collect_features/tt_sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 352 -h 240 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/tt_sif/collect_features/cq55.webm /dados/videos/240p/tt_sif.y4m > /home/lbraga/results/collect_features/tt_sif/collect_features/cq55.log 2>&1 &
+
+-- Task "81" -- /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq20.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq20.webm /dados/videos/480p/BasketballDrill_832x480_50.yuv > /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq20.log 2>&1 &
+
+-- Task "82" -- /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq32.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq32.webm /dados/videos/480p/BasketballDrill_832x480_50.yuv > /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq32.log 2>&1 &
+
+-- Task "83" -- /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq43.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq43.webm /dados/videos/480p/BasketballDrill_832x480_50.yuv > /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq43.log 2>&1 &
+
+-- Task "84" -- /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq55.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq55.webm /dados/videos/480p/BasketballDrill_832x480_50.yuv > /home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq55.log 2>&1 &
+
+-- Task "85" -- /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq20.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq20.webm /dados/videos/480p/BQMall_832x480_60.yuv > /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq20.log 2>&1 &
+
+-- Task "86" -- /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq32.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq32.webm /dados/videos/480p/BQMall_832x480_60.yuv > /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq32.log 2>&1 &
+
+-- Task "87" -- /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq43.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq43.webm /dados/videos/480p/BQMall_832x480_60.yuv > /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq43.log 2>&1 &
+
+-- Task "88" -- /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq55.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq55.webm /dados/videos/480p/BQMall_832x480_60.yuv > /home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq55.log 2>&1 &
+
+-- Task "89" -- /home/lbraga/results/collect_features/city_4cif/collect_features/cq20.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/city_4cif/collect_features/cq20.webm /dados/videos/480p/city_4cif.y4m > /home/lbraga/results/collect_features/city_4cif/collect_features/cq20.log 2>&1 &
+
+-- Task "90" -- /home/lbraga/results/collect_features/city_4cif/collect_features/cq32.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/city_4cif/collect_features/cq32.webm /dados/videos/480p/city_4cif.y4m > /home/lbraga/results/collect_features/city_4cif/collect_features/cq32.log 2>&1 &
+
+-- Task "91" -- /home/lbraga/results/collect_features/city_4cif/collect_features/cq43.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/city_4cif/collect_features/cq43.webm /dados/videos/480p/city_4cif.y4m > /home/lbraga/results/collect_features/city_4cif/collect_features/cq43.log 2>&1 &
+
+-- Task "92" -- /home/lbraga/results/collect_features/city_4cif/collect_features/cq55.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/city_4cif/collect_features/cq55.webm /dados/videos/480p/city_4cif.y4m > /home/lbraga/results/collect_features/city_4cif/collect_features/cq55.log 2>&1 &
+
+-- Task "93" -- /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq20.log
+builds/collect_features/aomenc -w 720 -h 486 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq20.webm /dados/videos/480p/flower_garden_422_ntsc.y4m > /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq20.log 2>&1 &
+
+-- Task "94" -- /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq32.log
+builds/collect_features/aomenc -w 720 -h 486 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq32.webm /dados/videos/480p/flower_garden_422_ntsc.y4m > /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq32.log 2>&1 &
+
+-- Task "95" -- /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq43.log
+builds/collect_features/aomenc -w 720 -h 486 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq43.webm /dados/videos/480p/flower_garden_422_ntsc.y4m > /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq43.log 2>&1 &
+
+-- Task "96" -- /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq55.log
+builds/collect_features/aomenc -w 720 -h 486 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq55.webm /dados/videos/480p/flower_garden_422_ntsc.y4m > /home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq55.log 2>&1 &
+
+-- Task "97" -- /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq20.webm /dados/videos/480p/football_422_4sif.y4m > /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq20.log 2>&1 &
+
+-- Task "98" -- /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq32.webm /dados/videos/480p/football_422_4sif.y4m > /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq32.log 2>&1 &
+
+-- Task "99" -- /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq43.webm /dados/videos/480p/football_422_4sif.y4m > /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq43.log 2>&1 &
+
+-- Task "100" -- /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq55.webm /dados/videos/480p/football_422_4sif.y4m > /home/lbraga/results/collect_features/football_422_4sif/collect_features/cq55.log 2>&1 &
+
+-- Task "101" -- /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq20.webm /dados/videos/480p/intros_422_4sif.y4m > /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq20.log 2>&1 &
+
+-- Task "102" -- /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq32.webm /dados/videos/480p/intros_422_4sif.y4m > /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq32.log 2>&1 &
+
+-- Task "103" -- /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq43.webm /dados/videos/480p/intros_422_4sif.y4m > /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq43.log 2>&1 &
+
+-- Task "104" -- /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq55.webm /dados/videos/480p/intros_422_4sif.y4m > /home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq55.log 2>&1 &
+
+-- Task "105" -- /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq20.webm /dados/videos/480p/mobile_calendar_422_4sif.y4m > /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq20.log 2>&1 &
+
+-- Task "106" -- /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq32.webm /dados/videos/480p/mobile_calendar_422_4sif.y4m > /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq32.log 2>&1 &
+
+-- Task "107" -- /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq43.webm /dados/videos/480p/mobile_calendar_422_4sif.y4m > /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq43.log 2>&1 &
+
+-- Task "108" -- /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq55.webm /dados/videos/480p/mobile_calendar_422_4sif.y4m > /home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq55.log 2>&1 &
+
+-- Task "109" -- /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq20.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq20.webm /dados/videos/480p/PartyScene_832x480_50.yuv > /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq20.log 2>&1 &
+
+-- Task "110" -- /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq32.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq32.webm /dados/videos/480p/PartyScene_832x480_50.yuv > /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq32.log 2>&1 &
+
+-- Task "111" -- /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq43.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq43.webm /dados/videos/480p/PartyScene_832x480_50.yuv > /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq43.log 2>&1 &
+
+-- Task "112" -- /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq55.log
+builds/collect_features/aomenc -w 832 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq55.webm /dados/videos/480p/PartyScene_832x480_50.yuv > /home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq55.log 2>&1 &
+
+-- Task "113" -- /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq20.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq20.webm /dados/videos/480p/soccer_4cif.y4m > /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq20.log 2>&1 &
+
+-- Task "114" -- /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq32.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq32.webm /dados/videos/480p/soccer_4cif.y4m > /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq32.log 2>&1 &
+
+-- Task "115" -- /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq43.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq43.webm /dados/videos/480p/soccer_4cif.y4m > /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq43.log 2>&1 &
+
+-- Task "116" -- /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq55.log
+builds/collect_features/aomenc -w 704 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq55.webm /dados/videos/480p/soccer_4cif.y4m > /home/lbraga/results/collect_features/soccer_4cif/collect_features/cq55.log 2>&1 &
+
+-- Task "117" -- /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq20.webm /dados/videos/480p/vtc1nw_422_4sif.y4m > /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq20.log 2>&1 &
+
+-- Task "118" -- /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq32.webm /dados/videos/480p/vtc1nw_422_4sif.y4m > /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq32.log 2>&1 &
+
+-- Task "119" -- /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq43.webm /dados/videos/480p/vtc1nw_422_4sif.y4m > /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq43.log 2>&1 &
+
+-- Task "120" -- /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq55.webm /dados/videos/480p/vtc1nw_422_4sif.y4m > /home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq55.log 2>&1 &
+
+-- Task "121" -- /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq20.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq20.webm /dados/videos/480p/washdc_422_4sif.y4m > /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq20.log 2>&1 &
+
+-- Task "122" -- /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq32.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq32.webm /dados/videos/480p/washdc_422_4sif.y4m > /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq32.log 2>&1 &
+
+-- Task "123" -- /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq43.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq43.webm /dados/videos/480p/washdc_422_4sif.y4m > /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq43.log 2>&1 &
+
+-- Task "124" -- /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq55.log
+builds/collect_features/aomenc -w 640 -h 480 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i422 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq55.webm /dados/videos/480p/washdc_422_4sif.y4m > /home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq55.log 2>&1 &
+
+-- Task "125" -- /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq20.webm /dados/videos/720p/720p50_shields_ter.y4m > /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq20.log 2>&1 &
+
+-- Task "126" -- /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq32.webm /dados/videos/720p/720p50_shields_ter.y4m > /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq32.log 2>&1 &
+
+-- Task "127" -- /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq43.webm /dados/videos/720p/720p50_shields_ter.y4m > /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq43.log 2>&1 &
+
+-- Task "128" -- /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq55.webm /dados/videos/720p/720p50_shields_ter.y4m > /home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq55.log 2>&1 &
+
+-- Task "129" -- /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq20.webm /dados/videos/720p/ducks_take_off_420_720p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq20.log 2>&1 &
+
+-- Task "130" -- /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq32.webm /dados/videos/720p/ducks_take_off_420_720p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq32.log 2>&1 &
+
+-- Task "131" -- /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq43.webm /dados/videos/720p/ducks_take_off_420_720p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq43.log 2>&1 &
+
+-- Task "132" -- /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq55.webm /dados/videos/720p/ducks_take_off_420_720p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq55.log 2>&1 &
+
+-- Task "133" -- /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq20.webm /dados/videos/720p/FourPeople_1280x720_60.yuv > /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq20.log 2>&1 &
+
+-- Task "134" -- /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq32.webm /dados/videos/720p/FourPeople_1280x720_60.yuv > /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq32.log 2>&1 &
+
+-- Task "135" -- /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq43.webm /dados/videos/720p/FourPeople_1280x720_60.yuv > /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq43.log 2>&1 &
+
+-- Task "136" -- /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq55.webm /dados/videos/720p/FourPeople_1280x720_60.yuv > /home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq55.log 2>&1 &
+
+-- Task "137" -- /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq20.webm /dados/videos/720p/Johnny_1280x720_60.yuv > /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq20.log 2>&1 &
+
+-- Task "138" -- /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq32.webm /dados/videos/720p/Johnny_1280x720_60.yuv > /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq32.log 2>&1 &
+
+-- Task "139" -- /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq43.webm /dados/videos/720p/Johnny_1280x720_60.yuv > /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq43.log 2>&1 &
+
+-- Task "140" -- /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq55.webm /dados/videos/720p/Johnny_1280x720_60.yuv > /home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq55.log 2>&1 &
+
+-- Task "141" -- /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq20.webm /dados/videos/720p/KristenAndSara_1280x720_60.yuv > /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq20.log 2>&1 &
+
+-- Task "142" -- /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq32.webm /dados/videos/720p/KristenAndSara_1280x720_60.yuv > /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq32.log 2>&1 &
+
+-- Task "143" -- /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq43.webm /dados/videos/720p/KristenAndSara_1280x720_60.yuv > /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq43.log 2>&1 &
+
+-- Task "144" -- /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq55.webm /dados/videos/720p/KristenAndSara_1280x720_60.yuv > /home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq55.log 2>&1 &
+
+-- Task "145" -- /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq20.webm /dados/videos/720p/Netflix_RollerCoaster_720p_60fps_10bit_420.y4m > /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq20.log 2>&1 &
+
+-- Task "146" -- /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq32.webm /dados/videos/720p/Netflix_RollerCoaster_720p_60fps_10bit_420.y4m > /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq32.log 2>&1 &
+
+-- Task "147" -- /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq43.webm /dados/videos/720p/Netflix_RollerCoaster_720p_60fps_10bit_420.y4m > /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq43.log 2>&1 &
+
+-- Task "148" -- /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq55.webm /dados/videos/720p/Netflix_RollerCoaster_720p_60fps_10bit_420.y4m > /home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq55.log 2>&1 &
+
+-- Task "149" -- /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq20.webm /dados/videos/720p/old_town_cross_420_720p50.y4m > /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq20.log 2>&1 &
+
+-- Task "150" -- /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq32.webm /dados/videos/720p/old_town_cross_420_720p50.y4m > /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq32.log 2>&1 &
+
+-- Task "151" -- /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq43.webm /dados/videos/720p/old_town_cross_420_720p50.y4m > /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq43.log 2>&1 &
+
+-- Task "152" -- /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq55.webm /dados/videos/720p/old_town_cross_420_720p50.y4m > /home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq55.log 2>&1 &
+
+-- Task "153" -- /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq20.webm /dados/videos/720p/park_joy_420_720p50.y4m > /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq20.log 2>&1 &
+
+-- Task "154" -- /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq32.webm /dados/videos/720p/park_joy_420_720p50.y4m > /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq32.log 2>&1 &
+
+-- Task "155" -- /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq43.webm /dados/videos/720p/park_joy_420_720p50.y4m > /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq43.log 2>&1 &
+
+-- Task "156" -- /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq55.webm /dados/videos/720p/park_joy_420_720p50.y4m > /home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq55.log 2>&1 &
+
+-- Task "157" -- /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq20.webm /dados/videos/720p/PierSeaSide_1280x720_2997fps_10bit_420.y4m > /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq20.log 2>&1 &
+
+-- Task "158" -- /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq32.webm /dados/videos/720p/PierSeaSide_1280x720_2997fps_10bit_420.y4m > /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq32.log 2>&1 &
+
+-- Task "159" -- /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq43.webm /dados/videos/720p/PierSeaSide_1280x720_2997fps_10bit_420.y4m > /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq43.log 2>&1 &
+
+-- Task "160" -- /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq55.webm /dados/videos/720p/PierSeaSide_1280x720_2997fps_10bit_420.y4m > /home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq55.log 2>&1 &
+
+-- Task "161" -- /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq20.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq20.webm /dados/videos/720p/WestWindEasy_1280x720p30_420.y4m > /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq20.log 2>&1 &
+
+-- Task "162" -- /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq32.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq32.webm /dados/videos/720p/WestWindEasy_1280x720p30_420.y4m > /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq32.log 2>&1 &
+
+-- Task "163" -- /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq43.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq43.webm /dados/videos/720p/WestWindEasy_1280x720p30_420.y4m > /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq43.log 2>&1 &
+
+-- Task "164" -- /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq55.log
+builds/collect_features/aomenc -w 1280 -h 720 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq55.webm /dados/videos/720p/WestWindEasy_1280x720p30_420.y4m > /home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq55.log 2>&1 &
+
+-- Task "165" -- /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq20.webm /dados/videos/1080p/ArenaOfValor_1920x1080_60_8bit_420.yuv > /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq20.log 2>&1 &
+
+-- Task "166" -- /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq32.webm /dados/videos/1080p/ArenaOfValor_1920x1080_60_8bit_420.yuv > /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq32.log 2>&1 &
+
+-- Task "167" -- /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq43.webm /dados/videos/1080p/ArenaOfValor_1920x1080_60_8bit_420.yuv > /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq43.log 2>&1 &
+
+-- Task "168" -- /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq55.webm /dados/videos/1080p/ArenaOfValor_1920x1080_60_8bit_420.yuv > /home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq55.log 2>&1 &
+
+-- Task "169" -- /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq20.webm /dados/videos/1080p/blue_sky_1080p25.y4m > /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq20.log 2>&1 &
+
+-- Task "170" -- /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq32.webm /dados/videos/1080p/blue_sky_1080p25.y4m > /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq32.log 2>&1 &
+
+-- Task "171" -- /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq43.webm /dados/videos/1080p/blue_sky_1080p25.y4m > /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq43.log 2>&1 &
+
+-- Task "172" -- /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq55.webm /dados/videos/1080p/blue_sky_1080p25.y4m > /home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq55.log 2>&1 &
+
+-- Task "173" -- /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq20.webm /dados/videos/1080p/CrowdRun_1920x1080_25.yuv > /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq20.log 2>&1 &
+
+-- Task "174" -- /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq32.webm /dados/videos/1080p/CrowdRun_1920x1080_25.yuv > /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq32.log 2>&1 &
+
+-- Task "175" -- /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq43.webm /dados/videos/1080p/CrowdRun_1920x1080_25.yuv > /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq43.log 2>&1 &
+
+-- Task "176" -- /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq55.webm /dados/videos/1080p/CrowdRun_1920x1080_25.yuv > /home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq55.log 2>&1 &
+
+-- Task "177" -- /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq20.webm /dados/videos/1080p/ducks_take_off_1080p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq20.log 2>&1 &
+
+-- Task "178" -- /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq32.webm /dados/videos/1080p/ducks_take_off_1080p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq32.log 2>&1 &
+
+-- Task "179" -- /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq43.webm /dados/videos/1080p/ducks_take_off_1080p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq43.log 2>&1 &
+
+-- Task "180" -- /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq55.webm /dados/videos/1080p/ducks_take_off_1080p50.y4m > /home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq55.log 2>&1 &
+
+-- Task "181" -- /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq20.webm /dados/videos/1080p/Kimono1_1920x1080_24.yuv > /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq20.log 2>&1 &
+
+-- Task "182" -- /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq32.webm /dados/videos/1080p/Kimono1_1920x1080_24.yuv > /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq32.log 2>&1 &
+
+-- Task "183" -- /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq43.webm /dados/videos/1080p/Kimono1_1920x1080_24.yuv > /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq43.log 2>&1 &
+
+-- Task "184" -- /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq55.webm /dados/videos/1080p/Kimono1_1920x1080_24.yuv > /home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq55.log 2>&1 &
+
+-- Task "185" -- /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq20.webm /dados/videos/1080p/park_joy_1080p50.y4m > /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq20.log 2>&1 &
+
+-- Task "186" -- /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq32.webm /dados/videos/1080p/park_joy_1080p50.y4m > /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq32.log 2>&1 &
+
+-- Task "187" -- /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq43.webm /dados/videos/1080p/park_joy_1080p50.y4m > /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq43.log 2>&1 &
+
+-- Task "188" -- /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq55.webm /dados/videos/1080p/park_joy_1080p50.y4m > /home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq55.log 2>&1 &
+
+-- Task "189" -- /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq20.webm /dados/videos/1080p/ParkScene_1920x1080_24.yuv > /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq20.log 2>&1 &
+
+-- Task "190" -- /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq32.webm /dados/videos/1080p/ParkScene_1920x1080_24.yuv > /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq32.log 2>&1 &
+
+-- Task "191" -- /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq43.webm /dados/videos/1080p/ParkScene_1920x1080_24.yuv > /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq43.log 2>&1 &
+
+-- Task "192" -- /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq55.webm /dados/videos/1080p/ParkScene_1920x1080_24.yuv > /home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq55.log 2>&1 &
+
+-- Task "193" -- /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq20.webm /dados/videos/1080p/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV.yuv > /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq20.log 2>&1 &
+
+-- Task "194" -- /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq32.webm /dados/videos/1080p/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV.yuv > /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq32.log 2>&1 &
+
+-- Task "195" -- /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq43.webm /dados/videos/1080p/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV.yuv > /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq43.log 2>&1 &
+
+-- Task "196" -- /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq55.webm /dados/videos/1080p/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV.yuv > /home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq55.log 2>&1 &
+
+-- Task "197" -- /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq20.webm /dados/videos/1080p/SolLevanteDragons_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq20.log 2>&1 &
+
+-- Task "198" -- /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq32.webm /dados/videos/1080p/SolLevanteDragons_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq32.log 2>&1 &
+
+-- Task "199" -- /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq43.webm /dados/videos/1080p/SolLevanteDragons_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq43.log 2>&1 &
+
+-- Task "200" -- /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq55.webm /dados/videos/1080p/SolLevanteDragons_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq55.log 2>&1 &
+
+-- Task "201" -- /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq20.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq20.webm /dados/videos/1080p/SolLevanteFace_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq20.log 2>&1 &
+
+-- Task "202" -- /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq32.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=32 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq32.webm /dados/videos/1080p/SolLevanteFace_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq32.log 2>&1 &
+
+-- Task "203" -- /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq43.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=43 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq43.webm /dados/videos/1080p/SolLevanteFace_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq43.log 2>&1 &
+
+-- Task "204" -- /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq55.log
+builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=55 --limit=30 --i420 --bit-depth=10 --input-bit-depth=10 -o /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq55.webm /dados/videos/1080p/SolLevanteFace_1920x1080p24_hdr10.y4m > /home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq55.log 2>&1 &
+
+Total: 204 tasks
+
+Core 0: Assigning task "1" (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq20.log) with PID 2451897 [Tue 17 Nov 2026 03:14:17 PM -03]
+Core 1: Assigning task "2" (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq32.log) with PID 2451901 [Tue 17 Nov 2026 03:14:18 PM -03]
+Core 2: Assigning task "3" (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq43.log) with PID 2451904 [Tue 17 Nov 2026 03:14:19 PM -03]
+Core 3: Assigning task "4" (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq55.log) with PID 2451908 [Tue 17 Nov 2026 03:14:20 PM -03]
+Core 4: Assigning task "5" (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq20.log) with PID 2451911 [Tue 17 Nov 2026 03:14:21 PM -03]
+Core 5: Assigning task "6" (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq32.log) with PID 2451914 [Tue 17 Nov 2026 03:14:22 PM -03]
+Core 6: Assigning task "7" (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq43.log) with PID 2451917 [Tue 17 Nov 2026 03:14:23 PM -03]
+Core 7: Assigning task "8" (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq55.log) with PID 2451920 [Tue 17 Nov 2026 03:14:24 PM -03]
+Core 8: Assigning task "9" (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq20.log) with PID 2451923 [Tue 17 Nov 2026 03:14:25 PM -03]
+Core 9: Assigning task "10" (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq32.log) with PID 2451926 [Tue 17 Nov 2026 03:14:26 PM -03]
+Core 10: Assigning task "11" (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq43.log) with PID 2451929 [Tue 17 Nov 2026 03:14:27 PM -03]
+Core 11: Assigning task "12" (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq55.log) with PID 2451932 [Tue 17 Nov 2026 03:14:28 PM -03]
+Core 12: Assigning task "13" (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq20.log) with PID 2451935 [Tue 17 Nov 2026 03:14:29 PM -03]
+Core 13: Assigning task "14" (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq32.log) with PID 2451938 [Tue 17 Nov 2026 03:14:30 PM -03]
+Core 14: Assigning task "15" (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq43.log) with PID 2451941 [Tue 17 Nov 2026 03:14:31 PM -03]
+Core 15: Assigning task "16" (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq55.log) with PID 2451944 [Tue 17 Nov 2026 03:14:32 PM -03]
+Core 16: Assigning task "17" (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq20.log) with PID 2451947 [Tue 17 Nov 2026 03:14:33 PM -03]
+Core 17: Assigning task "18" (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq32.log) with PID 2451950 [Tue 17 Nov 2026 03:14:34 PM -03]
+Core 18: Assigning task "19" (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq43.log) with PID 2451953 [Tue 17 Nov 2026 03:14:35 PM -03]
+Core 19: Assigning task "20" (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq55.log) with PID 2451956 [Tue 17 Nov 2026 03:14:36 PM -03]
+Core 20: Assigning task "21" (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq20.log) with PID 2451959 [Tue 17 Nov 2026 03:14:37 PM -03]
+Core 21: Assigning task "22" (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq32.log) with PID 2451962 [Tue 17 Nov 2026 03:14:38 PM -03]
+Core 22: Assigning task "23" (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq43.log) with PID 2451965 [Tue 17 Nov 2026 03:14:39 PM -03]
+Core 23: Assigning task "24" (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq55.log) with PID 2451971 [Tue 17 Nov 2026 03:14:40 PM -03]
+Core 10: PID 2451929 Finished (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:15:16 PM -03]
+Core 10: Assigning task "25" (/home/lbraga/results/collect_features/container_qcif/collect_features/cq20.log) with PID 2452011 [Tue 17 Nov 2026 03:15:17 PM -03]
+Core 11: PID 2451932 Finished (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:15:17 PM -03]
+Core 11: Assigning task "26" (/home/lbraga/results/collect_features/container_qcif/collect_features/cq32.log) with PID 2452015 [Tue 17 Nov 2026 03:15:18 PM -03]
+Core 3: PID 2451908 Finished (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:15:34 PM -03]
+Core 3: Assigning task "27" (/home/lbraga/results/collect_features/container_qcif/collect_features/cq43.log) with PID 2452035 [Tue 17 Nov 2026 03:15:35 PM -03]
+Core 7: PID 2451920 Finished (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:15:38 PM -03]
+Core 7: Assigning task "28" (/home/lbraga/results/collect_features/container_qcif/collect_features/cq55.log) with PID 2452042 [Tue 17 Nov 2026 03:15:39 PM -03]
+Core 1: PID 2451901 Finished (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:15:57 PM -03]
+Core 1: Assigning task "29" (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq20.log) with PID 2452064 [Tue 17 Nov 2026 03:15:58 PM -03]
+Core 2: PID 2451904 Finished (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:15:58 PM -03]
+Core 2: Assigning task "30" (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq32.log) with PID 2452068 [Tue 17 Nov 2026 03:15:59 PM -03]
+Core 19: PID 2451956 Finished (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:16:15 PM -03]
+Core 19: Assigning task "31" (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq43.log) with PID 2452088 [Tue 17 Nov 2026 03:16:16 PM -03]
+Core 6: PID 2451917 Finished (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:16:27 PM -03]
+Core 6: Assigning task "32" (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq55.log) with PID 2452103 [Tue 17 Nov 2026 03:16:28 PM -03]
+Core 9: PID 2451926 Finished (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:16:30 PM -03]
+Core 9: Assigning task "33" (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq20.log) with PID 2452109 [Tue 17 Nov 2026 03:16:31 PM -03]
+Core 15: PID 2451944 Finished (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:16:36 PM -03]
+Core 15: Assigning task "34" (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq32.log) with PID 2452118 [Tue 17 Nov 2026 03:16:37 PM -03]
+Core 18: PID 2451953 Finished (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:16:39 PM -03]
+Core 18: Assigning task "35" (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq43.log) with PID 2452124 [Tue 17 Nov 2026 03:16:40 PM -03]
+Core 0: PID 2451897 Finished (/home/lbraga/results/collect_features/akiyo_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:16:46 PM -03]
+Core 0: Assigning task "36" (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq55.log) with PID 2452134 [Tue 17 Nov 2026 03:16:47 PM -03]
+Core 7: PID 2452042 Finished (/home/lbraga/results/collect_features/container_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:16:53 PM -03]
+Core 7: Assigning task "37" (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq20.log) with PID 2452144 [Tue 17 Nov 2026 03:16:54 PM -03]
+Core 0: PID 2452134 Finished (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:17:36 PM -03]
+Core 0: Assigning task "38" (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq32.log) with PID 2452197 [Tue 17 Nov 2026 03:17:37 PM -03]
+Core 2: PID 2452068 Finished (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:17:38 PM -03]
+Core 2: Assigning task "39" (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq43.log) with PID 2452202 [Tue 17 Nov 2026 03:17:39 PM -03]
+Core 5: PID 2451914 Finished (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:17:41 PM -03]
+Core 5: Assigning task "40" (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq55.log) with PID 2452208 [Tue 17 Nov 2026 03:17:42 PM -03]
+Core 6: PID 2452103 Finished (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:17:42 PM -03]
+Core 6: Assigning task "41" (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq20.log) with PID 2452212 [Tue 17 Nov 2026 03:17:43 PM -03]
+Core 14: PID 2451941 Finished (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:17:50 PM -03]
+Core 14: Assigning task "42" (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq32.log) with PID 2452223 [Tue 17 Nov 2026 03:17:51 PM -03]
+Core 17: PID 2451950 Finished (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:17:53 PM -03]
+Core 17: Assigning task "43" (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq43.log) with PID 2452229 [Tue 17 Nov 2026 03:17:54 PM -03]
+Core 18: PID 2452124 Finished (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:17:54 PM -03]
+Core 18: Assigning task "44" (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq55.log) with PID 2452233 [Tue 17 Nov 2026 03:17:55 PM -03]
+Core 19: PID 2452088 Finished (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:17:55 PM -03]
+Core 19: Assigning task "45" (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq20.log) with PID 2452237 [Tue 17 Nov 2026 03:17:56 PM -03]
+Core 3: PID 2452035 Finished (/home/lbraga/results/collect_features/container_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:18:04 PM -03]
+Core 3: Assigning task "46" (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq32.log) with PID 2452249 [Tue 17 Nov 2026 03:18:05 PM -03]
+Core 11: PID 2452015 Finished (/home/lbraga/results/collect_features/container_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:18:12 PM -03]
+Core 11: Assigning task "47" (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq43.log) with PID 2452260 [Tue 17 Nov 2026 03:18:13 PM -03]
+Core 15: PID 2452118 Finished (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:18:16 PM -03]
+Core 15: Assigning task "48" (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq55.log) with PID 2452267 [Tue 17 Nov 2026 03:18:17 PM -03]
+Core 1: PID 2452064 Finished (/home/lbraga/results/collect_features/grandma_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:18:27 PM -03]
+Core 1: Assigning task "49" (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq20.log) with PID 2452282 [Tue 17 Nov 2026 03:18:28 PM -03]
+Core 23: PID 2451971 Finished (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:18:49 PM -03]
+Core 23: Assigning task "50" (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq32.log) with PID 2452307 [Tue 17 Nov 2026 03:18:50 PM -03]
+Core 8: PID 2451923 Finished (/home/lbraga/results/collect_features/bridge-far_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:18:59 PM -03]
+Core 8: Assigning task "51" (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq43.log) with PID 2452320 [Tue 17 Nov 2026 03:19:00 PM -03]
+Core 16: PID 2451947 Finished (/home/lbraga/results/collect_features/claire_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:19:07 PM -03]
+Core 16: Assigning task "52" (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq55.log) with PID 2452331 [Tue 17 Nov 2026 03:19:09 PM -03]
+Core 4: PID 2451911 Finished (/home/lbraga/results/collect_features/bridge-close_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:19:21 PM -03]
+Core 4: Assigning task "53" (/home/lbraga/results/collect_features/garden_sif/collect_features/cq20.log) with PID 2452347 [Tue 17 Nov 2026 03:19:22 PM -03]
+Core 5: PID 2452208 Finished (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq55.log) [Tue 17 Nov 2026 03:19:22 PM -03]
+Core 5: Assigning task "54" (/home/lbraga/results/collect_features/garden_sif/collect_features/cq32.log) with PID 2452351 [Tue 17 Nov 2026 03:19:23 PM -03]
+Core 10: PID 2452011 Finished (/home/lbraga/results/collect_features/container_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:19:27 PM -03]
+Core 10: Assigning task "55" (/home/lbraga/results/collect_features/garden_sif/collect_features/cq43.log) with PID 2452359 [Tue 17 Nov 2026 03:19:28 PM -03]
+Core 13: PID 2451938 Finished (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:19:30 PM -03]
+Core 13: Assigning task "56" (/home/lbraga/results/collect_features/garden_sif/collect_features/cq55.log) with PID 2452365 [Tue 17 Nov 2026 03:19:31 PM -03]
+Core 9: PID 2452109 Finished (/home/lbraga/results/collect_features/hall_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:20:16 PM -03]
+Core 9: Assigning task "57" (/home/lbraga/results/collect_features/husky_cif/collect_features/cq20.log) with PID 2452414 [Tue 17 Nov 2026 03:20:17 PM -03]
+Core 2: PID 2452202 Finished (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:20:34 PM -03]
+Core 2: Assigning task "58" (/home/lbraga/results/collect_features/husky_cif/collect_features/cq32.log) with PID 2452435 [Tue 17 Nov 2026 03:20:35 PM -03]
+Core 12: PID 2451935 Finished (/home/lbraga/results/collect_features/carphone_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:21:09 PM -03]
+Core 12: Assigning task "59" (/home/lbraga/results/collect_features/husky_cif/collect_features/cq43.log) with PID 2452473 [Tue 17 Nov 2026 03:21:10 PM -03]
+Core 22: PID 2451965 Finished (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq43.log) [Tue 17 Nov 2026 03:21:19 PM -03]
+Core 22: Assigning task "60" (/home/lbraga/results/collect_features/husky_cif/collect_features/cq55.log) with PID 2452486 [Tue 17 Nov 2026 03:21:20 PM -03]
+Core 0: PID 2452197 Finished (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:22:12 PM -03]
+Core 0: Assigning task "61" (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq20.log) with PID 2452543 [Tue 17 Nov 2026 03:22:13 PM -03]
+Core 21: PID 2451962 Finished (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq32.log) [Tue 17 Nov 2026 03:22:58 PM -03]
+Core 21: Assigning task "62" (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq32.log) with PID 2452593 [Tue 17 Nov 2026 03:22:59 PM -03]
+Core 20: PID 2451959 Finished (/home/lbraga/results/collect_features/coastguard_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:23:47 PM -03]
+Core 20: Assigning task "63" (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq43.log) with PID 2452645 [Tue 17 Nov 2026 03:23:48 PM -03]
+Core 7: PID 2452144 Finished (/home/lbraga/results/collect_features/highway_qcif/collect_features/cq20.log) [Tue 17 Nov 2026 03:24:49 PM -03]
+Core 7: Assigning task "64" (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq55.log) with PID 2452710 [Tue 17 Nov 2026 03:24:50 PM -03]
+Core 18: PID 2452233 Finished (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq55.log) [Tue 17 Nov 2026 03:26:16 PM -03]
+Core 18: Assigning task "65" (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq20.log) with PID 2452799 [Tue 17 Nov 2026 03:26:17 PM -03]
+Core 16: PID 2452331 Finished (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq55.log) [Tue 17 Nov 2026 03:28:44 PM -03]
+Core 16: Assigning task "66" (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq32.log) with PID 2452952 [Tue 17 Nov 2026 03:28:45 PM -03]
+Core 17: PID 2452229 Finished (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq43.log) [Tue 17 Nov 2026 03:28:45 PM -03]
+Core 17: Assigning task "67" (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq43.log) with PID 2452956 [Tue 17 Nov 2026 03:28:46 PM -03]
+Core 14: PID 2452223 Finished (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq32.log) [Tue 17 Nov 2026 03:30:47 PM -03]
+Core 14: Assigning task "68" (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq55.log) with PID 2453265 [Tue 17 Nov 2026 03:30:48 PM -03]
+Core 8: PID 2452320 Finished (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq43.log) [Tue 17 Nov 2026 03:33:11 PM -03]
+Core 8: Assigning task "69" (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq20.log) with PID 2453414 [Tue 17 Nov 2026 03:33:12 PM -03]
+Core 6: PID 2452212 Finished (/home/lbraga/results/collect_features/BasketballPass_416x240_50/collect_features/cq20.log) [Tue 17 Nov 2026 03:33:35 PM -03]
+Core 6: Assigning task "70" (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq32.log) with PID 2453441 [Tue 17 Nov 2026 03:33:36 PM -03]
+Core 15: PID 2452267 Finished (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq55.log) [Tue 17 Nov 2026 03:34:34 PM -03]
+Core 15: Assigning task "71" (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq43.log) with PID 2453503 [Tue 17 Nov 2026 03:34:35 PM -03]
+Core 23: PID 2452307 Finished (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq32.log) [Tue 17 Nov 2026 03:40:07 PM -03]
+Core 23: Assigning task "72" (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq55.log) with PID 2453844 [Tue 17 Nov 2026 03:40:08 PM -03]
+Core 13: PID 2452365 Finished (/home/lbraga/results/collect_features/garden_sif/collect_features/cq55.log) [Tue 17 Nov 2026 03:42:28 PM -03]
+Core 13: Assigning task "73" (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq20.log) with PID 2453987 [Tue 17 Nov 2026 03:42:29 PM -03]
+Core 11: PID 2452260 Finished (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq43.log) [Tue 17 Nov 2026 03:44:56 PM -03]
+Core 11: Assigning task "74" (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq32.log) with PID 2454142 [Tue 17 Nov 2026 03:44:57 PM -03]
+Core 7: PID 2452710 Finished (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq55.log) [Tue 17 Nov 2026 03:45:17 PM -03]
+Core 7: Assigning task "75" (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq43.log) with PID 2454166 [Tue 17 Nov 2026 03:45:18 PM -03]
+Core 1: PID 2452282 Finished (/home/lbraga/results/collect_features/foreman_cif/collect_features/cq20.log) [Tue 17 Nov 2026 03:46:26 PM -03]
+Core 1: Assigning task "76" (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq55.log) with PID 2454238 [Tue 17 Nov 2026 03:46:27 PM -03]
+Core 0: PID 2452543 Finished (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq20.log) [Tue 17 Nov 2026 03:47:15 PM -03]
+Core 0: Assigning task "77" (/home/lbraga/results/collect_features/tt_sif/collect_features/cq20.log) with PID 2454291 [Tue 17 Nov 2026 03:47:16 PM -03]
+Core 21: PID 2452593 Finished (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq32.log) [Tue 17 Nov 2026 03:47:36 PM -03]
+Core 21: Assigning task "78" (/home/lbraga/results/collect_features/tt_sif/collect_features/cq32.log) with PID 2454315 [Tue 17 Nov 2026 03:47:37 PM -03]
+Core 20: PID 2452645 Finished (/home/lbraga/results/collect_features/mobile_sif/collect_features/cq43.log) [Tue 17 Nov 2026 03:48:26 PM -03]
+Core 20: Assigning task "79" (/home/lbraga/results/collect_features/tt_sif/collect_features/cq43.log) with PID 2454367 [Tue 17 Nov 2026 03:48:27 PM -03]
+Core 4: PID 2452347 Finished (/home/lbraga/results/collect_features/garden_sif/collect_features/cq20.log) [Tue 17 Nov 2026 03:48:35 PM -03]
+Core 4: Assigning task "80" (/home/lbraga/results/collect_features/tt_sif/collect_features/cq55.log) with PID 2454379 [Tue 17 Nov 2026 03:48:36 PM -03]
+Core 10: PID 2452359 Finished (/home/lbraga/results/collect_features/garden_sif/collect_features/cq43.log) [Tue 17 Nov 2026 03:49:31 PM -03]
+Core 10: Assigning task "81" (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq20.log) with PID 2454441 [Tue 17 Nov 2026 03:49:32 PM -03]
+Core 5: PID 2452351 Finished (/home/lbraga/results/collect_features/garden_sif/collect_features/cq32.log) [Tue 17 Nov 2026 03:49:51 PM -03]
+Core 5: Assigning task "82" (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq32.log) with PID 2454464 [Tue 17 Nov 2026 03:49:52 PM -03]
+Core 14: PID 2453265 Finished (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq55.log) [Tue 17 Nov 2026 03:50:00 PM -03]
+Core 14: Assigning task "83" (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq43.log) with PID 2454476 [Tue 17 Nov 2026 03:50:01 PM -03]
+Core 22: PID 2452486 Finished (/home/lbraga/results/collect_features/husky_cif/collect_features/cq55.log) [Tue 17 Nov 2026 03:51:23 PM -03]
+Core 22: Assigning task "84" (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq55.log) with PID 2454564 [Tue 17 Nov 2026 03:51:24 PM -03]
+Core 3: PID 2452249 Finished (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq32.log) [Tue 17 Nov 2026 03:52:44 PM -03]
+Core 3: Assigning task "85" (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq20.log) with PID 2454648 [Tue 17 Nov 2026 03:52:45 PM -03]
+Core 23: PID 2453844 Finished (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq55.log) [Tue 17 Nov 2026 03:53:04 PM -03]
+Core 23: Assigning task "86" (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq32.log) with PID 2454676 [Tue 17 Nov 2026 03:53:05 PM -03]
+Core 17: PID 2452956 Finished (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq43.log) [Tue 17 Nov 2026 03:53:23 PM -03]
+Core 17: Assigning task "87" (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq43.log) with PID 2454698 [Tue 17 Nov 2026 03:53:24 PM -03]
+Core 15: PID 2453503 Finished (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq43.log) [Tue 17 Nov 2026 03:55:02 PM -03]
+Core 15: Assigning task "88" (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq55.log) with PID 2454801 [Tue 17 Nov 2026 03:55:03 PM -03]
+Core 6: PID 2453441 Finished (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq32.log) [Tue 17 Nov 2026 03:56:08 PM -03]
+Core 6: Assigning task "89" (/home/lbraga/results/collect_features/city_4cif/collect_features/cq20.log) with PID 2454870 [Tue 17 Nov 2026 03:56:09 PM -03]
+Core 16: PID 2452952 Finished (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq32.log) [Tue 17 Nov 2026 03:56:18 PM -03]
+Core 16: Assigning task "90" (/home/lbraga/results/collect_features/city_4cif/collect_features/cq32.log) with PID 2454883 [Tue 17 Nov 2026 03:56:19 PM -03]
+Core 8: PID 2453414 Finished (/home/lbraga/results/collect_features/stefan_sif/collect_features/cq20.log) [Tue 17 Nov 2026 03:57:25 PM -03]
+Core 8: Assigning task "91" (/home/lbraga/results/collect_features/city_4cif/collect_features/cq43.log) with PID 2455246 [Tue 17 Nov 2026 03:57:26 PM -03]
+Core 18: PID 2452799 Finished (/home/lbraga/results/collect_features/RaceHorses_416x240_30/collect_features/cq20.log) [Tue 17 Nov 2026 03:59:40 PM -03]
+Core 18: Assigning task "92" (/home/lbraga/results/collect_features/city_4cif/collect_features/cq55.log) with PID 2455388 [Tue 17 Nov 2026 03:59:41 PM -03]
+Core 9: PID 2452414 Finished (/home/lbraga/results/collect_features/husky_cif/collect_features/cq20.log) [Tue 17 Nov 2026 04:00:46 PM -03]
+Core 9: Assigning task "93" (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq20.log) with PID 2455471 [Tue 17 Nov 2026 04:00:47 PM -03]
+Core 19: PID 2452237 Finished (/home/lbraga/results/collect_features/BlowingBubbles_416x240_50/collect_features/cq20.log) [Tue 17 Nov 2026 04:00:56 PM -03]
+Core 19: Assigning task "94" (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq32.log) with PID 2455486 [Tue 17 Nov 2026 04:00:57 PM -03]
+Core 1: PID 2454238 Finished (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq55.log) [Tue 17 Nov 2026 04:01:29 PM -03]
+Core 1: Assigning task "95" (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq43.log) with PID 2455521 [Tue 17 Nov 2026 04:01:30 PM -03]
+Core 12: PID 2452473 Finished (/home/lbraga/results/collect_features/husky_cif/collect_features/cq43.log) [Tue 17 Nov 2026 04:02:30 PM -03]
+Core 12: Assigning task "96" (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq55.log) with PID 2455588 [Tue 17 Nov 2026 04:02:31 PM -03]
+Core 4: PID 2454379 Finished (/home/lbraga/results/collect_features/tt_sif/collect_features/cq55.log) [Tue 17 Nov 2026 04:03:12 PM -03]
+Core 4: Assigning task "97" (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq20.log) with PID 2455633 [Tue 17 Nov 2026 04:03:13 PM -03]
+Core 2: PID 2452435 Finished (/home/lbraga/results/collect_features/husky_cif/collect_features/cq32.log) [Tue 17 Nov 2026 04:04:50 PM -03]
+Core 2: Assigning task "98" (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq32.log) with PID 2455734 [Tue 17 Nov 2026 04:04:51 PM -03]
+Core 7: PID 2454166 Finished (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq43.log) [Tue 17 Nov 2026 04:06:35 PM -03]
+Core 7: Assigning task "99" (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq43.log) with PID 2455844 [Tue 17 Nov 2026 04:06:36 PM -03]
+Core 20: PID 2454367 Finished (/home/lbraga/results/collect_features/tt_sif/collect_features/cq43.log) [Tue 17 Nov 2026 04:09:44 PM -03]
+Core 20: Assigning task "100" (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq55.log) with PID 2456037 [Tue 17 Nov 2026 04:09:45 PM -03]
+Core 11: PID 2454142 Finished (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq32.log) [Tue 17 Nov 2026 04:11:15 PM -03]
+Core 11: Assigning task "101" (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq20.log) with PID 2456133 [Tue 17 Nov 2026 04:11:16 PM -03]
+Core 21: PID 2454315 Finished (/home/lbraga/results/collect_features/tt_sif/collect_features/cq32.log) [Tue 17 Nov 2026 04:13:30 PM -03]
+Core 21: Assigning task "102" (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq32.log) with PID 2456271 [Tue 17 Nov 2026 04:13:31 PM -03]
+Core 13: PID 2453987 Finished (/home/lbraga/results/collect_features/tennis_sif/collect_features/cq20.log) [Tue 17 Nov 2026 04:13:47 PM -03]
+Core 13: Assigning task "103" (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq43.log) with PID 2456291 [Tue 17 Nov 2026 04:13:48 PM -03]
+Core 0: PID 2454291 Finished (/home/lbraga/results/collect_features/tt_sif/collect_features/cq20.log) [Tue 17 Nov 2026 04:18:10 PM -03]
+Core 0: Assigning task "104" (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq55.log) with PID 2456564 [Tue 17 Nov 2026 04:18:11 PM -03]
+Core 22: PID 2454564 Finished (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq55.log) [Tue 17 Nov 2026 04:23:07 PM -03]
+Core 22: Assigning task "105" (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq20.log) with PID 2456869 [Tue 17 Nov 2026 04:23:08 PM -03]
+Core 15: PID 2454801 Finished (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq55.log) [Tue 17 Nov 2026 04:25:31 PM -03]
+Core 15: Assigning task "106" (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq32.log) with PID 2457015 [Tue 17 Nov 2026 04:25:32 PM -03]
+Core 0: PID 2456564 Finished (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq55.log) [Tue 17 Nov 2026 04:27:46 PM -03]
+Core 0: Assigning task "107" (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq43.log) with PID 2457155 [Tue 17 Nov 2026 04:27:47 PM -03]
+Core 18: PID 2455388 Finished (/home/lbraga/results/collect_features/city_4cif/collect_features/cq55.log) [Tue 17 Nov 2026 04:34:45 PM -03]
+Core 18: Assigning task "108" (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq55.log) with PID 2457579 [Tue 17 Nov 2026 04:34:46 PM -03]
+Core 13: PID 2456291 Finished (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq43.log) [Tue 17 Nov 2026 04:36:45 PM -03]
+Core 13: Assigning task "109" (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq20.log) with PID 2457702 [Tue 17 Nov 2026 04:36:46 PM -03]
+Core 14: PID 2454476 Finished (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq43.log) [Tue 17 Nov 2026 04:40:07 PM -03]
+Core 14: Assigning task "110" (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq32.log) with PID 2457910 [Tue 17 Nov 2026 04:40:08 PM -03]
+Core 17: PID 2454698 Finished (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq43.log) [Tue 17 Nov 2026 04:46:00 PM -03]
+Core 17: Assigning task "111" (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq43.log) with PID 2458268 [Tue 17 Nov 2026 04:46:02 PM -03]
+Core 20: PID 2456037 Finished (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq55.log) [Tue 17 Nov 2026 04:47:19 PM -03]
+Core 20: Assigning task "112" (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq55.log) with PID 2458349 [Tue 17 Nov 2026 04:47:20 PM -03]
+Core 8: PID 2455246 Finished (/home/lbraga/results/collect_features/city_4cif/collect_features/cq43.log) [Tue 17 Nov 2026 04:52:32 PM -03]
+Core 8: Assigning task "113" (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq20.log) with PID 2458667 [Tue 17 Nov 2026 04:52:33 PM -03]
+Core 21: PID 2456271 Finished (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq32.log) [Tue 17 Nov 2026 04:54:51 PM -03]
+Core 21: Assigning task "114" (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq32.log) with PID 2458810 [Tue 17 Nov 2026 04:54:52 PM -03]
+Core 5: PID 2454464 Finished (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq32.log) [Tue 17 Nov 2026 04:59:35 PM -03]
+Core 5: Assigning task "115" (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq43.log) with PID 2459101 [Tue 17 Nov 2026 04:59:36 PM -03]
+Core 23: PID 2454676 Finished (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq32.log) [Tue 17 Nov 2026 05:01:34 PM -03]
+Core 23: Assigning task "116" (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq55.log) with PID 2459235 [Tue 17 Nov 2026 05:01:35 PM -03]
+Core 12: PID 2455588 Finished (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq55.log) [Tue 17 Nov 2026 05:04:43 PM -03]
+Core 12: Assigning task "117" (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq20.log) with PID 2459429 [Tue 17 Nov 2026 05:04:44 PM -03]
+Core 7: PID 2455844 Finished (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq43.log) [Tue 17 Nov 2026 05:06:43 PM -03]
+Core 7: Assigning task "118" (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq32.log) with PID 2459552 [Tue 17 Nov 2026 05:06:44 PM -03]
+Core 16: PID 2454883 Finished (/home/lbraga/results/collect_features/city_4cif/collect_features/cq32.log) [Tue 17 Nov 2026 05:14:23 PM -03]
+Core 16: Assigning task "119" (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq43.log) with PID 2460019 [Tue 17 Nov 2026 05:14:24 PM -03]
+Core 10: PID 2454441 Finished (/home/lbraga/results/collect_features/BasketballDrill_832x480_50/collect_features/cq20.log) [Tue 17 Nov 2026 05:17:13 PM -03]
+Core 10: Assigning task "120" (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq55.log) with PID 2460196 [Tue 17 Nov 2026 05:17:14 PM -03]
+Core 2: PID 2455734 Finished (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq32.log) [Tue 17 Nov 2026 05:19:35 PM -03]
+Core 2: Assigning task "121" (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq20.log) with PID 2460343 [Tue 17 Nov 2026 05:19:36 PM -03]
+Core 7: PID 2459552 Finished (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq32.log) [Tue 17 Nov 2026 05:22:10 PM -03]
+Core 7: Assigning task "122" (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq32.log) with PID 2460503 [Tue 17 Nov 2026 05:22:11 PM -03]
+Core 10: PID 2460196 Finished (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq55.log) [Tue 17 Nov 2026 05:23:54 PM -03]
+Core 10: Assigning task "123" (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq43.log) with PID 2460609 [Tue 17 Nov 2026 05:23:55 PM -03]
+Core 16: PID 2460019 Finished (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq43.log) [Tue 17 Nov 2026 05:26:05 PM -03]
+Core 16: Assigning task "124" (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq55.log) with PID 2460745 [Tue 17 Nov 2026 05:26:06 PM -03]
+Core 3: PID 2454648 Finished (/home/lbraga/results/collect_features/BQMall_832x480_60/collect_features/cq20.log) [Tue 17 Nov 2026 05:28:22 PM -03]
+Core 3: Assigning task "125" (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq20.log) with PID 2460885 [Tue 17 Nov 2026 05:28:23 PM -03]
+Core 12: PID 2459429 Finished (/home/lbraga/results/collect_features/vtc1nw_422_4sif/collect_features/cq20.log) [Tue 17 Nov 2026 05:31:52 PM -03]
+Core 12: Assigning task "126" (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq32.log) with PID 2461101 [Tue 17 Nov 2026 05:31:53 PM -03]
+Core 18: PID 2457579 Finished (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq55.log) [Tue 17 Nov 2026 05:32:23 PM -03]
+Core 18: Assigning task "127" (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq43.log) with PID 2461135 [Tue 17 Nov 2026 05:32:24 PM -03]
+Core 0: PID 2457155 Finished (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq43.log) [Tue 17 Nov 2026 05:34:35 PM -03]
+Core 0: Assigning task "128" (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq55.log) with PID 2461270 [Tue 17 Nov 2026 05:34:36 PM -03]
+Core 23: PID 2459235 Finished (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq55.log) [Tue 17 Nov 2026 05:36:38 PM -03]
+Core 23: Assigning task "129" (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq20.log) with PID 2461403 [Tue 17 Nov 2026 05:36:39 PM -03]
+Core 16: PID 2460745 Finished (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq55.log) [Tue 17 Nov 2026 05:43:12 PM -03]
+Core 16: Assigning task "130" (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq32.log) with PID 2461804 [Tue 17 Nov 2026 05:43:13 PM -03]
+Core 4: PID 2455633 Finished (/home/lbraga/results/collect_features/football_422_4sif/collect_features/cq20.log) [Tue 17 Nov 2026 05:46:21 PM -03]
+Core 4: Assigning task "131" (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq43.log) with PID 2461996 [Tue 17 Nov 2026 05:46:22 PM -03]
+Core 15: PID 2457015 Finished (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq32.log) [Tue 17 Nov 2026 05:47:22 PM -03]
+Core 15: Assigning task "132" (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq55.log) with PID 2462062 [Tue 17 Nov 2026 05:47:23 PM -03]
+Core 7: PID 2460503 Finished (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq32.log) [Tue 17 Nov 2026 05:47:39 PM -03]
+Core 7: Assigning task "133" (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq20.log) with PID 2462082 [Tue 17 Nov 2026 05:47:40 PM -03]
+Core 10: PID 2460609 Finished (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq43.log) [Tue 17 Nov 2026 05:48:07 PM -03]
+Core 10: Assigning task "134" (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq32.log) with PID 2462113 [Tue 17 Nov 2026 05:48:08 PM -03]
+Core 22: PID 2456869 Finished (/home/lbraga/results/collect_features/mobile_calendar_422_4sif/collect_features/cq20.log) [Tue 17 Nov 2026 05:48:19 PM -03]
+Core 22: Assigning task "135" (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq43.log) with PID 2462128 [Tue 17 Nov 2026 05:48:20 PM -03]
+Core 9: PID 2455471 Finished (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq20.log) [Tue 17 Nov 2026 05:52:16 PM -03]
+Core 9: Assigning task "136" (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq55.log) with PID 2462370 [Tue 17 Nov 2026 05:52:17 PM -03]
+Core 20: PID 2458349 Finished (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq55.log) [Tue 17 Nov 2026 05:54:08 PM -03]
+Core 20: Assigning task "137" (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq20.log) with PID 2462484 [Tue 17 Nov 2026 05:54:09 PM -03]
+Core 11: PID 2456133 Finished (/home/lbraga/results/collect_features/intros_422_4sif/collect_features/cq20.log) [Tue 17 Nov 2026 05:56:29 PM -03]
+Core 11: Assigning task "138" (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq32.log) with PID 2462628 [Tue 17 Nov 2026 05:56:30 PM -03]
+Core 5: PID 2459101 Finished (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq43.log) [Tue 17 Nov 2026 05:59:43 PM -03]
+Core 5: Assigning task "139" (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq43.log) with PID 2462829 [Tue 17 Nov 2026 05:59:44 PM -03]
+Core 2: PID 2460343 Finished (/home/lbraga/results/collect_features/washdc_422_4sif/collect_features/cq20.log) [Tue 17 Nov 2026 06:05:31 PM -03]
+Core 2: Assigning task "140" (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq55.log) with PID 2463196 [Tue 17 Nov 2026 06:05:32 PM -03]
+Core 6: PID 2454870 Finished (/home/lbraga/results/collect_features/city_4cif/collect_features/cq20.log) [Tue 17 Nov 2026 06:08:56 PM -03]
+Core 6: Assigning task "141" (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq20.log) with PID 2463405 [Tue 17 Nov 2026 06:08:57 PM -03]
+Core 1: PID 2455521 Finished (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq43.log) [Tue 17 Nov 2026 06:10:06 PM -03]
+Core 1: Assigning task "142" (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq32.log) with PID 2463480 [Tue 17 Nov 2026 06:10:07 PM -03]
+Core 21: PID 2458810 Finished (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq32.log) [Tue 17 Nov 2026 06:13:46 PM -03]
+Core 21: Assigning task "143" (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq43.log) with PID 2463705 [Tue 17 Nov 2026 06:13:47 PM -03]
+Core 9: PID 2462370 Finished (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq55.log) [Tue 17 Nov 2026 06:24:51 PM -03]
+Core 9: Assigning task "144" (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq55.log) with PID 2464385 [Tue 17 Nov 2026 06:24:52 PM -03]
+Core 19: PID 2455486 Finished (/home/lbraga/results/collect_features/flower_garden_422_ntsc/collect_features/cq32.log) [Tue 17 Nov 2026 06:32:57 PM -03]
+Core 19: Assigning task "145" (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq20.log) with PID 2464875 [Tue 17 Nov 2026 06:32:58 PM -03]
+Core 2: PID 2463196 Finished (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq55.log) [Tue 17 Nov 2026 06:38:06 PM -03]
+Core 2: Assigning task "146" (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq32.log) with PID 2465188 [Tue 17 Nov 2026 06:38:07 PM -03]
+Core 17: PID 2458268 Finished (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq43.log) [Tue 17 Nov 2026 06:39:11 PM -03]
+Core 17: Assigning task "147" (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq43.log) with PID 2465258 [Tue 17 Nov 2026 06:39:12 PM -03]
+Core 22: PID 2462128 Finished (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq43.log) [Tue 17 Nov 2026 06:42:36 PM -03]
+Core 22: Assigning task "148" (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq55.log) with PID 2465468 [Tue 17 Nov 2026 06:42:37 PM -03]
+Core 14: PID 2457910 Finished (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq32.log) [Tue 17 Nov 2026 06:43:18 PM -03]
+Core 14: Assigning task "149" (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq20.log) with PID 2465513 [Tue 17 Nov 2026 06:43:19 PM -03]
+Core 8: PID 2458667 Finished (/home/lbraga/results/collect_features/soccer_4cif/collect_features/cq20.log) [Tue 17 Nov 2026 06:51:08 PM -03]
+Core 8: Assigning task "150" (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq32.log) with PID 2465993 [Tue 17 Nov 2026 06:51:09 PM -03]
+Core 13: PID 2457702 Finished (/home/lbraga/results/collect_features/PartyScene_832x480_50/collect_features/cq20.log) [Tue 17 Nov 2026 07:00:24 PM -03]
+Core 13: Assigning task "151" (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq43.log) with PID 2466577 [Tue 17 Nov 2026 07:00:25 PM -03]
+Core 9: PID 2464385 Finished (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq55.log) [Tue 17 Nov 2026 07:02:01 PM -03]
+Core 9: Assigning task "152" (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq55.log) with PID 2466679 [Tue 17 Nov 2026 07:02:02 PM -03]
+Core 5: PID 2462829 Finished (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq43.log) [Tue 17 Nov 2026 07:09:03 PM -03]
+Core 5: Assigning task "153" (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq20.log) with PID 2467114 [Tue 17 Nov 2026 07:09:04 PM -03]
+Core 0: PID 2461270 Finished (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq55.log) [Tue 17 Nov 2026 07:12:18 PM -03]
+Core 0: Assigning task "154" (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq32.log) with PID 2467317 [Tue 17 Nov 2026 07:12:19 PM -03]
+Core 10: PID 2462113 Finished (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq32.log) [Tue 17 Nov 2026 07:12:53 PM -03]
+Core 10: Assigning task "155" (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq43.log) with PID 2467356 [Tue 17 Nov 2026 07:12:54 PM -03]
+Core 21: PID 2463705 Finished (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq43.log) [Tue 17 Nov 2026 07:23:56 PM -03]
+Core 21: Assigning task "156" (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq55.log) with PID 2468038 [Tue 17 Nov 2026 07:23:57 PM -03]
+Core 11: PID 2462628 Finished (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq32.log) [Tue 17 Nov 2026 07:35:52 PM -03]
+Core 11: Assigning task "157" (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq20.log) with PID 2468773 [Tue 17 Nov 2026 07:35:53 PM -03]
+Core 1: PID 2463480 Finished (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq32.log) [Tue 17 Nov 2026 07:58:15 PM -03]
+Core 1: Assigning task "158" (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq32.log) with PID 2470150 [Tue 17 Nov 2026 07:58:16 PM -03]
+Core 18: PID 2461135 Finished (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq43.log) [Tue 17 Nov 2026 08:10:39 PM -03]
+Core 18: Assigning task "159" (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq43.log) with PID 2470927 [Tue 17 Nov 2026 08:10:40 PM -03]
+Core 9: PID 2466679 Finished (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq55.log) [Tue 17 Nov 2026 08:22:36 PM -03]
+Core 9: Assigning task "160" (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq55.log) with PID 2471666 [Tue 17 Nov 2026 08:22:37 PM -03]
+Core 7: PID 2462082 Finished (/home/lbraga/results/collect_features/FourPeople_1280x720_60/collect_features/cq20.log) [Tue 17 Nov 2026 08:25:55 PM -03]
+Core 7: Assigning task "161" (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq20.log) with PID 2471871 [Tue 17 Nov 2026 08:25:56 PM -03]
+Core 22: PID 2465468 Finished (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq55.log) [Tue 17 Nov 2026 09:02:30 PM -03]
+Core 22: Assigning task "162" (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq32.log) with PID 2474196 [Tue 17 Nov 2026 09:02:31 PM -03]
+Core 6: PID 2463405 Finished (/home/lbraga/results/collect_features/KristenAndSara_1280x720_60/collect_features/cq20.log) [Tue 17 Nov 2026 09:11:25 PM -03]
+Core 6: Assigning task "163" (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq43.log) with PID 2474748 [Tue 17 Nov 2026 09:11:26 PM -03]
+Core 20: PID 2462484 Finished (/home/lbraga/results/collect_features/Johnny_1280x720_60/collect_features/cq20.log) [Tue 17 Nov 2026 09:13:44 PM -03]
+Core 20: Assigning task "164" (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq55.log) with PID 2474892 [Tue 17 Nov 2026 09:13:45 PM -03]
+Core 13: PID 2466577 Finished (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq43.log) [Tue 17 Nov 2026 09:24:54 PM -03]
+Core 13: Assigning task "165" (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq20.log) with PID 2475580 [Tue 17 Nov 2026 09:24:55 PM -03]
+Core 9: PID 2471666 Finished (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq55.log) [Tue 17 Nov 2026 09:36:31 PM -03]
+Core 9: Assigning task "166" (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq32.log) with PID 2476300 [Tue 17 Nov 2026 09:36:32 PM -03]
+Core 12: PID 2461101 Finished (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq32.log) [Tue 17 Nov 2026 09:36:59 PM -03]
+Core 12: Assigning task "167" (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq43.log) with PID 2476331 [Tue 17 Nov 2026 09:37:00 PM -03]
+Core 17: PID 2465258 Finished (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq43.log) [Tue 17 Nov 2026 09:48:21 PM -03]
+Core 17: Assigning task "168" (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq55.log) with PID 2477032 [Tue 17 Nov 2026 09:48:22 PM -03]
+Core 15: PID 2462062 Finished (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq55.log) [Tue 17 Nov 2026 10:00:50 PM -03]
+Core 15: Assigning task "169" (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq20.log) with PID 2477816 [Tue 17 Nov 2026 10:00:51 PM -03]
+Core 18: PID 2470927 Finished (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq43.log) [Tue 17 Nov 2026 10:04:39 PM -03]
+Core 18: Assigning task "170" (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq32.log) with PID 2478053 [Tue 17 Nov 2026 10:04:40 PM -03]
+Core 8: PID 2465993 Finished (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq32.log) [Tue 17 Nov 2026 10:24:07 PM -03]
+Core 8: Assigning task "171" (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq43.log) with PID 2479253 [Tue 17 Nov 2026 10:24:08 PM -03]
+Core 1: PID 2470150 Finished (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq32.log) [Tue 17 Nov 2026 10:49:53 PM -03]
+Core 1: Assigning task "172" (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq55.log) with PID 2480839 [Tue 17 Nov 2026 10:49:54 PM -03]
+Core 0: PID 2467317 Finished (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq32.log) [Tue 17 Nov 2026 10:57:23 PM -03]
+Core 0: Assigning task "173" (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq20.log) with PID 2481304 [Tue 17 Nov 2026 10:57:24 PM -03]
+Core 2: PID 2465188 Finished (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq32.log) [Tue 17 Nov 2026 10:58:40 PM -03]
+Core 2: Assigning task "174" (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq32.log) with PID 2481385 [Tue 17 Nov 2026 10:58:41 PM -03]
+Core 21: PID 2468038 Finished (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq55.log) [Tue 17 Nov 2026 11:21:32 PM -03]
+Core 21: Assigning task "175" (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq43.log) with PID 2482809 [Tue 17 Nov 2026 11:21:33 PM -03]
+Core 11: PID 2468773 Finished (/home/lbraga/results/collect_features/PierSeaSide_1280x720_2997fps_10bit_420/collect_features/cq20.log) [Tue 17 Nov 2026 11:36:24 PM -03]
+Core 11: Assigning task "176" (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq55.log) with PID 2483724 [Tue 17 Nov 2026 11:36:25 PM -03]
+Core 4: PID 2461996 Finished (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq43.log) [Tue 17 Nov 2026 11:50:04 PM -03]
+Core 4: Assigning task "177" (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq20.log) with PID 2484569 [Tue 17 Nov 2026 11:50:05 PM -03]
+Core 4: PID 2484569 Finished (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq20.log) [Tue 17 Nov 2026 11:50:29 PM -03]
+Core 4: Assigning task "178" (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq32.log) with PID 2484597 [Tue 17 Nov 2026 11:50:30 PM -03]
+Core 4: PID 2484597 Finished (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq32.log) [Tue 17 Nov 2026 11:50:54 PM -03]
+Core 4: Assigning task "179" (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq43.log) with PID 2484626 [Tue 17 Nov 2026 11:50:55 PM -03]
+Core 4: PID 2484626 Finished (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq43.log) [Tue 17 Nov 2026 11:51:19 PM -03]
+Core 4: Assigning task "180" (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq55.log) with PID 2484655 [Tue 17 Nov 2026 11:51:20 PM -03]
+Core 4: PID 2484655 Finished (/home/lbraga/results/collect_features/ducks_take_off_1080p50/collect_features/cq55.log) [Tue 17 Nov 2026 11:51:44 PM -03]
+Core 4: Assigning task "181" (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq20.log) with PID 2484683 [Tue 17 Nov 2026 11:51:45 PM -03]
+Core 20: PID 2474892 Finished (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq55.log) [Tue 17 Nov 2026 11:54:05 PM -03]
+Core 20: Assigning task "182" (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq32.log) with PID 2484831 [Tue 17 Nov 2026 11:54:06 PM -03]
+Core 5: PID 2467114 Finished (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq20.log) [Tue 17 Nov 2026 11:58:26 PM -03]
+Core 5: Assigning task "183" (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq43.log) with PID 2485100 [Tue 17 Nov 2026 11:58:27 PM -03]
+Core 19: PID 2464875 Finished (/home/lbraga/results/collect_features/Netflix_RollerCoaster_720p_60fps_10bit_420/collect_features/cq20.log) [Wed 18 Nov 2026 12:07:26 AM -03]
+Core 19: Assigning task "184" (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq55.log) with PID 2485702 [Wed 18 Nov 2026 12:07:27 AM -03]
+Core 10: PID 2467356 Finished (/home/lbraga/results/collect_features/park_joy_420_720p50/collect_features/cq43.log) [Wed 18 Nov 2026 12:08:07 AM -03]
+Core 10: Assigning task "185" (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq20.log) with PID 2485747 [Wed 18 Nov 2026 12:08:08 AM -03]
+Core 10: PID 2485747 Finished (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq20.log) [Wed 18 Nov 2026 12:08:32 AM -03]
+Core 10: Assigning task "186" (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq32.log) with PID 2485776 [Wed 18 Nov 2026 12:08:33 AM -03]
+Core 10: PID 2485776 Finished (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq32.log) [Wed 18 Nov 2026 12:08:57 AM -03]
+Core 10: Assigning task "187" (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq43.log) with PID 2485804 [Wed 18 Nov 2026 12:08:58 AM -03]
+Core 10: PID 2485804 Finished (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq43.log) [Wed 18 Nov 2026 12:09:23 AM -03]
+Core 10: Assigning task "188" (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq55.log) with PID 2485835 [Wed 18 Nov 2026 12:09:24 AM -03]
+Core 10: PID 2485835 Finished (/home/lbraga/results/collect_features/park_joy_1080p50/collect_features/cq55.log) [Wed 18 Nov 2026 12:09:48 AM -03]
+Core 10: Assigning task "189" (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq20.log) with PID 2485863 [Wed 18 Nov 2026 12:09:49 AM -03]
+Core 16: PID 2461804 Finished (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq32.log) [Wed 18 Nov 2026 12:15:44 AM -03]
+Core 16: Assigning task "190" (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq32.log) with PID 2486232 [Wed 18 Nov 2026 12:15:45 AM -03]
+Core 1: PID 2480839 Finished (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq55.log) [Wed 18 Nov 2026 01:00:35 AM -03]
+Core 1: Assigning task "191" (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq43.log) with PID 2488993 [Wed 18 Nov 2026 01:00:36 AM -03]
+Core 23: PID 2461403 Finished (/home/lbraga/results/collect_features/ducks_take_off_420_720p50/collect_features/cq20.log) [Wed 18 Nov 2026 01:20:10 AM -03]
+Core 23: Assigning task "192" (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq55.log) with PID 2490180 [Wed 18 Nov 2026 01:20:11 AM -03]
+Core 3: PID 2460885 Finished (/home/lbraga/results/collect_features/720p50_shields_ter/collect_features/cq20.log) [Wed 18 Nov 2026 01:27:21 AM -03]
+Core 3: Assigning task "193" (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq20.log) with PID 2490617 [Wed 18 Nov 2026 01:27:22 AM -03]
+Core 8: PID 2479253 Finished (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq43.log) [Wed 18 Nov 2026 02:11:42 AM -03]
+Core 8: Assigning task "194" (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq32.log) with PID 2493312 [Wed 18 Nov 2026 02:11:43 AM -03]
+Core 14: PID 2465513 Finished (/home/lbraga/results/collect_features/old_town_cross_420_720p50/collect_features/cq20.log) [Wed 18 Nov 2026 02:55:38 AM -03]
+Core 14: Assigning task "195" (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq43.log) with PID 2495967 [Wed 18 Nov 2026 02:55:40 AM -03]
+Core 6: PID 2474748 Finished (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq43.log) [Wed 18 Nov 2026 02:59:16 AM -03]
+Core 6: Assigning task "196" (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq55.log) with PID 2496191 [Wed 18 Nov 2026 02:59:17 AM -03]
+Core 17: PID 2477032 Finished (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq55.log) [Wed 18 Nov 2026 03:08:38 AM -03]
+Core 17: Assigning task "197" (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq20.log) with PID 2496772 [Wed 18 Nov 2026 03:08:39 AM -03]
+Core 18: PID 2478053 Finished (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq32.log) [Wed 18 Nov 2026 03:18:16 AM -03]
+Core 18: Assigning task "198" (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq32.log) with PID 2497360 [Wed 18 Nov 2026 03:18:17 AM -03]
+Core 19: PID 2485702 Finished (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq55.log) [Wed 18 Nov 2026 04:02:32 AM -03]
+Core 19: Assigning task "199" (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq43.log) with PID 2500052 [Wed 18 Nov 2026 04:02:33 AM -03]
+Core 12: PID 2476331 Finished (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq43.log) [Wed 18 Nov 2026 04:18:42 AM -03]
+Core 12: Assigning task "200" (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq55.log) with PID 2501034 [Wed 18 Nov 2026 04:18:43 AM -03]
+Core 7: PID 2471871 Finished (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq20.log) [Wed 18 Nov 2026 04:25:43 AM -03]
+Core 7: Assigning task "201" (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq20.log) with PID 2501459 [Wed 18 Nov 2026 04:25:44 AM -03]
+Core 15: PID 2477816 Finished (/home/lbraga/results/collect_features/blue_sky_1080p25/collect_features/cq20.log) [Wed 18 Nov 2026 04:33:22 AM -03]
+Core 15: Assigning task "202" (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq32.log) with PID 2501924 [Wed 18 Nov 2026 04:33:23 AM -03]
+Core 22: PID 2474196 Finished (/home/lbraga/results/collect_features/WestWindEasy_1280x720p30_420/collect_features/cq32.log) [Wed 18 Nov 2026 04:34:45 AM -03]
+Core 22: Assigning task "203" (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq43.log) with PID 2502011 [Wed 18 Nov 2026 04:34:46 AM -03]
+Core 6: PID 2496191 Finished (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq55.log) [Wed 18 Nov 2026 05:33:21 AM -03]
+Core 6: Assigning task "204" (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq55.log) with PID 2505569 [Wed 18 Nov 2026 05:33:22 AM -03]
+Core 5: PID 2485100 Finished (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq43.log) [Wed 18 Nov 2026 05:38:46 AM -03]
+Core 5: Running idle task [Wed 18 Nov 2026 05:38:47 AM -03]
+Core 23: PID 2490180 Finished (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq55.log) [Wed 18 Nov 2026 05:41:09 AM -03]
+Core 23: Running idle task [Wed 18 Nov 2026 05:41:10 AM -03]
+Core 14: PID 2495967 Finished (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq43.log) [Wed 18 Nov 2026 06:35:43 AM -03]
+Core 14: Running idle task [Wed 18 Nov 2026 06:35:44 AM -03]
+Core 9: PID 2476300 Finished (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq32.log) [Wed 18 Nov 2026 06:47:20 AM -03]
+Core 9: Running idle task [Wed 18 Nov 2026 06:47:21 AM -03]
+Core 8: PID 2493312 Finished (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq32.log) [Wed 18 Nov 2026 06:58:36 AM -03]
+Core 8: Running idle task [Wed 18 Nov 2026 06:58:37 AM -03]
+Core 12: PID 2501034 Finished (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq55.log) [Wed 18 Nov 2026 07:12:27 AM -03]
+Core 12: Running idle task [Wed 18 Nov 2026 07:12:28 AM -03]
+Core 20: PID 2484831 Finished (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq32.log) [Wed 18 Nov 2026 07:37:14 AM -03]
+Core 20: Running idle task [Wed 18 Nov 2026 07:37:15 AM -03]
+Core 1: PID 2488993 Finished (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq43.log) [Wed 18 Nov 2026 07:39:01 AM -03]
+Core 1: Running idle task [Wed 18 Nov 2026 07:39:02 AM -03]
+Core 3: PID 2490617 Finished (/home/lbraga/results/collect_features/ReadySteadyGo_1920x1080_120fps_420_8bit_YUV/collect_features/cq20.log) [Wed 18 Nov 2026 07:41:58 AM -03]
+Core 3: Running idle task [Wed 18 Nov 2026 07:41:59 AM -03]
+Core 13: PID 2475580 Finished (/home/lbraga/results/collect_features/ArenaOfValor_1920x1080_60_8bit_420/collect_features/cq20.log) [Wed 18 Nov 2026 08:01:47 AM -03]
+Core 13: Running idle task [Wed 18 Nov 2026 08:01:48 AM -03]
+Core 19: PID 2500052 Finished (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq43.log) [Wed 18 Nov 2026 08:04:49 AM -03]
+Core 19: Running idle task [Wed 18 Nov 2026 08:04:50 AM -03]
+Core 18: PID 2497360 Finished (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq32.log) [Wed 18 Nov 2026 08:38:14 AM -03]
+Core 18: Running idle task [Wed 18 Nov 2026 08:38:15 AM -03]
+Core 16: PID 2486232 Finished (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq32.log) [Wed 18 Nov 2026 09:05:22 AM -03]
+Core 16: Running idle task [Wed 18 Nov 2026 09:05:23 AM -03]
+Core 11: PID 2483724 Finished (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq55.log) [Wed 18 Nov 2026 09:14:29 AM -03]
+Core 11: Running idle task [Wed 18 Nov 2026 09:14:30 AM -03]
+Core 17: PID 2496772 Finished (/home/lbraga/results/collect_features/SolLevanteDragons_1920x1080p24_hdr10/collect_features/cq20.log) [Wed 18 Nov 2026 09:54:43 AM -03]
+Core 17: Running idle task [Wed 18 Nov 2026 09:54:44 AM -03]
+Core 6: PID 2505569 Finished (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq55.log) [Wed 18 Nov 2026 10:30:29 AM -03]
+Core 6: Running idle task [Wed 18 Nov 2026 10:30:30 AM -03]
+Core 2: PID 2481385 Finished (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq32.log) [Wed 18 Nov 2026 10:33:46 AM -03]
+Core 2: Running idle task [Wed 18 Nov 2026 10:33:47 AM -03]
+Core 4: PID 2484683 Finished (/home/lbraga/results/collect_features/Kimono1_1920x1080_24/collect_features/cq20.log) [Wed 18 Nov 2026 11:12:41 AM -03]
+Core 4: Running idle task [Wed 18 Nov 2026 11:12:42 AM -03]
+Core 21: PID 2482809 Finished (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq43.log) [Wed 18 Nov 2026 11:36:23 AM -03]
+Core 21: Running idle task [Wed 18 Nov 2026 11:36:24 AM -03]
+Core 22: PID 2502011 Finished (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq43.log) [Wed 18 Nov 2026 11:48:06 AM -03]
+Core 22: Running idle task [Wed 18 Nov 2026 11:48:07 AM -03]
+Core 10: PID 2485863 Finished (/home/lbraga/results/collect_features/ParkScene_1920x1080_24/collect_features/cq20.log) [Wed 18 Nov 2026 12:13:49 PM -03]
+Core 10: Running idle task [Wed 18 Nov 2026 12:13:50 PM -03]
+Core 0: PID 2481304 Finished (/home/lbraga/results/collect_features/CrowdRun_1920x1080_25/collect_features/cq20.log) [Wed 18 Nov 2026 12:18:15 PM -03]
+Core 0: Running idle task [Wed 18 Nov 2026 12:18:16 PM -03]
+Core 15: PID 2501924 Finished (/home/lbraga/results/collect_features/SolLevanteFace_1920x1080p24_hdr10/collect_features/cq32.log) [Wed 18 Nov 2026 01:13:41 PM -03]
+Core 15: Running idle task [Wed 18 Nov 2026 01:13:42 PM -03]
