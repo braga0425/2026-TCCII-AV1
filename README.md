@@ -250,7 +250,7 @@ PreGW cuts more than half of the GWMC time, but does not reduce the total encodi
 - **Advisor:** Prof. Dr. Luciano Volcan Agostini
 - **Co-advisor:** William Kolodziejski, MSc
 
-The files derived from _libaom_ follow the project's original license: the 2-clause BSD License and the Alliance for Open Media Patent License 1.0 (the `LICENSE` and `PATENTS` files in _libaom_).
+The code in this repository is under the 2-clause BSD License (`LICENSE`). The files derived from _libaom_ (`aomenc.c`, `av1.cmake`, `encodeframe.c`, `encoder.h` and `global_motion_facade.c`) follow the project's original license: the 2-clause BSD License and the Alliance for Open Media Patent License 1.0 (`leonardo/LICENSE` and `leonardo/PATENTS`).
 
 If you have any questions, just open an [issue on GitHub](https://github.com/braga0425/2026-TCCII-AV1/issues).
 
@@ -506,6 +506,6 @@ O PreGW corta mais da metade do tempo da GWMC, mas não reduz o tempo total de c
 - **Orientador:** Prof. Dr. Luciano Volcan Agostini
 - **Coorientador:** Me. William Kolodziejski
 
-Os arquivos derivados do _libaom_ seguem a licença original do projeto: BSD de 2 cláusulas e Alliance for Open Media Patent License 1.0 (arquivos `LICENSE` e `PATENTS` do _libaom_).
+O código deste repositório está sob a licença BSD de 2 cláusulas (`LICENSE`). Os arquivos derivados do _libaom_ (`aomenc.c`, `av1.cmake`, `encodeframe.c`, `encoder.h` e `global_motion_facade.c`) seguem a licença original do projeto: BSD de 2 cláusulas e Alliance for Open Media Patent License 1.0 (`leonardo/LICENSE` e `leonardo/PATENTS`).
 
 Em caso de dúvida, é só abrir uma [issue no GitHub](https://github.com/braga0425/2026-TCCII-AV1/issues).
