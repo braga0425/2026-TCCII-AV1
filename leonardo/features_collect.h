@@ -2,7 +2,7 @@
 #define AOM_FEATURES_COLLECT_H
 
 // Deve gerar csv com features?
-#define WILLIAM_COLLECT_FEATURES 1
+#define LEONARDO_COLLECT_FEATURES 0
 
 struct features_interp_filters {
   char *bsize;  // str
@@ -772,5 +772,19 @@ void collect_init(struct features_interp_filters *features);
 void collect_finalize(struct features_interp_filters *features);
 
 void collect_filename(const char *fn);
+
+// Marca o rótulo (discard) e grava a linha no csv. Com a coleta desligada não
+// faz nada, então os pontos de coleta no código não precisam de #if.
+#if LEONARDO_COLLECT_FEATURES
+#define COLETA_FINALIZA(f, d)    \
+  do {                           \
+    (f).discard = (d);           \
+    collect_finalize(&(f));      \
+  } while (0)
+#else
+#define COLETA_FINALIZA(f, d) \
+  do {                        \
+  } while (0)
+#endif
 
 #endif  // AOM_FEATURES_COLLECT_H

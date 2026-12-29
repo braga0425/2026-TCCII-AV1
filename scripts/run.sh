@@ -46,7 +46,7 @@ echo "" >>script_output.txt
 echo "Tasks on $input:" >>script_output.txt
 
 while IFS= read -r line; do
-    # Leitura arquivo de entrada
+    # leitura arquivo de entrada
     experimento[n_experimentos]=$line
     A="$(cut -d'>' -f2 <<<"$line")"
     A="$(cut -d' ' -f2 <<<"$A")"
@@ -65,11 +65,11 @@ echo "" >>script_output.txt
 while true; do
     cont='0'
     for ((i = 0; i < n_nucleos; i++)); do
-        # Se nucleo tem um PID associado
+        # se núcleo tem um PID associado
         if [[ ! " ${nucleo[i]} " =~ " 0 " ]]; then
-            # Se o PID está sendo excutado
+            # se o PID está sendo excutado
             if kill -0 ${nucleo[i]} >/dev/null 2>&1; then
-                # Se não é idle
+                # se não é idle
                 if [[ ! " ${idle[i]} " =~ " 1 " ]]; then
                     ((cont++))
                 fi
@@ -84,9 +84,9 @@ while true; do
         
         sleep 1s
         
-        # Se o nucleo não está sendo usado
+        # se o núcleo não está sendo usado
         if [[ " ${nucleo[i]} " =~ " 0 " ]]; then
-            # Se ainda há experimentos
+            # se ainda há experimentos
             if (($index_experimentos  <  $n_experimentos)) ; then
                 eval "taskset -c $i ${experimento[index_experimentos]}"
                 eval "disown"
@@ -96,17 +96,17 @@ while true; do
                 echo "Core $i: Assigning task \"$index_experimentos\" (${nome_experimento[index_experimentos-1]}) with PID ${nucleo[i]} [$(date)]" >>script_output.txt
                 ((cont++))
             else
-                # Se ja terminou todos, preencher com atividade descartavel
+                # se já terminou todos, preencher com atividade descartavel
                 if [[ " ${idle[i]} " =~ " 0 " ]]; then
                     echo "Core $i: Running idle task [$(date)]" >>script_output.txt
                 fi
                 idle[i]='1'
-                eval "taskset -c $i ./builds/collect_features/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=15 --i420  --bit-depth=8 --input-bit-depth=8 -o /home/lbraga/results/trash/idle_core${i}.webm /dados/videos/1080p/ParkScene_1920x1080_24.yuv > /home/lbraga/results/trash/idle_${i}.log 2>&1 & disown"
-                nucleo[i]=$!
+                eval "taskset -c $i ./{build}/aomenc -w 1920 -h 1080 --verbose --psnr --frame-parallel=0 --tile-columns=0 --passes=2 --cpu-used=0 --threads=1 --kf-min-dist=1000 --kf-max-dist=1000 --end-usage=q --lag-in-frames=19 --cq-level=20 --limit=15 --i420  --bit-depth=8 --input-bit-depth=8 -o {trash}/idle_core${i}.webm {video} > {trash}/idle_${i}.log 2>&1 & disown"
+                nucleo[i]=$! #alterar build que vai utilizar
             fi
         fi
     done
-    # Se todos os nucleos estão ociosos, terminar execução
+    # se todos os núcleos estão ociosos, terminar execução
     if [[ " $cont " =~ " 0 " ]]; then
         echo "" >>script_output.txt
         echo "All tasks completed" >>script_output.txt

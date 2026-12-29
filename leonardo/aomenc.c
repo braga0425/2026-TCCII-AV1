@@ -21,7 +21,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "william/features_collect.h"
+#include "leonardo/features_collect.h"
 
 #if CONFIG_AV1_DECODER
 #include "aom/aom_decoder.h"
@@ -1442,7 +1442,7 @@ static void open_output_file(struct stream_state *stream,
   if (stream->config.write_webm && fseek(stream->file, 0, SEEK_CUR))
     fatal("WebM output to pipes not supported.");
 
-#if WILLIAM_COLLECT_FEATURES
+#if LEONARDO_COLLECT_FEATURES
   collect_filename(fn);
 #endif
 

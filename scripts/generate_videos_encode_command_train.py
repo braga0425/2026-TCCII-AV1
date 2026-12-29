@@ -10,9 +10,9 @@ class Video:
 
 
 cqs = ['20', '32', '43', '55']
-folder = '/dados/videos/'
-output = '/home/lbraga/results/collect_features/'
-root = 'builds/'
+folder = '{videos}'
+output = '{saida}'
+root = '{build}'
 limit = '30'
 passes = '2'
 
@@ -56,7 +56,6 @@ sequences = [
     Video('PartyScene_832x480_50', '480p', '832', '480', 'yuv', '8', 'i420'),
     Video('soccer_4cif', '480p', '704', '480', 'y4m', '8', 'i420'),
     Video('vtc1nw_422_4sif', '480p', '640', '480', 'y4m', '8', 'i422'),
-    Video('washdc_422_4sif', '480p', '640', '480', 'y4m', '8', 'i422'),
     
     #720p
     Video('720p50_shields_ter', '720p', '1280', '720', 'y4m', '8', 'i420'),
@@ -81,6 +80,7 @@ sequences = [
     Video('ReadySteadyGo_1920x1080_120fps_420_8bit_YUV', '1080p', '1920', '1080', 'yuv', '8', 'i420'),
     Video('SolLevanteDragons_1920x1080p24_hdr10', '1080p', '1920', '1080', 'y4m', '10', 'i420'),
     Video('SolLevanteFace_1920x1080p24_hdr10', '1080p', '1920', '1080', 'y4m', '10', 'i420'),
+    
 ]
 
 for sequence in sequences:

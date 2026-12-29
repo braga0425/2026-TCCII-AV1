@@ -613,7 +613,7 @@ dtypes = {
 
 m_df = pd.DataFrame()
 
-for filepath in glob.iglob(f'{path_input}/**/*_obmc.csv', recursive=True):
+for filepath in glob.iglob(f'{path_input}/**/*_gwmc.csv', recursive=True):
     print(filepath)
     df = pd.read_csv(filepath, dtype=dtypes, low_memory=False)
     m_df = pd.concat([m_df, df])
@@ -621,4 +621,4 @@ for filepath in glob.iglob(f'{path_input}/**/*_obmc.csv', recursive=True):
 print('SHUFFLING')
 
 m_df = m_df.sample(frac=1).reset_index(drop=True)
-m_df.to_csv(f'{path_output}_obmc.csv', index=False)
+m_df.to_csv(f'{path_output}_gwmc.csv', index=False)

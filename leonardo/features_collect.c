@@ -1554,7 +1554,7 @@ fprintf(file, "\n");
 
 void collect_filename(const char *fn) {
   strcpy(filename, fn);
-  strcat(filename, "_obmc");
+  strcat(filename, "_gwmc");
   strcat(filename, ".csv");
 
   FILE *file = fopen(filename, "w");

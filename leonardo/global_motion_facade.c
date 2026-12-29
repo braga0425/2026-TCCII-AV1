@@ -9,6 +9,8 @@
  * PATENTS file, you can obtain it at www.aomedia.org/license/patent.
  */
 
+#include <stdio.h>
+
 #include "aom_dsp/binary_codes_writer.h"
 
 #include "aom_dsp/flow_estimation/corner_detect.h"
@@ -19,7 +21,8 @@
 #include "av1/encoder/ethread.h"
 #include "av1/encoder/rdopt.h"
 #include "av1/encoder/global_motion_facade.h"
-#include "william/features_collect.h"
+#include "leonardo/features_collect.h"
+#include "leonardo/gwmc_folds_linear.h"
 
 // Range of model types to search
 #define FIRST_GLOBAL_TRANS_TYPE ROTZOOM
@@ -78,7 +81,7 @@ static int gm_get_params_cost(const WarpedMotionParams *gm,
 // flag de build
 // verdadeira inclui no código
 // ou seja, ta com cor, ta verdadeira
-#if WILLIAM_COLLECT_FEATURES
+#if LEONARDO_COLLECT_FEATURES
 void collect_features(struct features_interp_filters *features,
                       MACROBLOCK *const x, MACROBLOCKD *const xd,
                       MB_MODE_INFO *const mbmi,
@@ -1043,7 +1046,70 @@ void collect_features(struct features_interp_filters *features,
   // features->args__diffwtd_index = args->diffwtd_index;
   // features->args__best_pred_sse = args->best_pred_sse;
 }
-#endif  // WILLIAM_COLLECT_FEATURES
+#endif  // LEONARDO_COLLECT_FEATURES
+
+#if LEONARDO_GWMC_MODELO
+// monta as 30 features do modelo gwmc_folds_linear, na ordem da tabela
+// gwmc_folds_linear_coef, com as mesmas expressões de collect_features
+// (valores brutos, a transformação asinh/padronização fica no modelo);
+// devolve 0 se faltar algum ponteiro (ex.: encode de 1 passada); nesse caso
+// a busca do GWMC roda normalmente.
+static int gwmc_monta_features(const AV1_COMP *cpi, double *f) {
+  const MACROBLOCK *x = &cpi->td.mb;
+  const MACROBLOCKD *xd = &x->e_mbd;
+  const AV1_PRIMARY *ppi = cpi->ppi;
+  const FIRSTPASS_STATS *tot = &ppi->twopass.firstpass_info.total_stats;
+  const FIRSTPASS_STATS *in = cpi->twopass_frame.stats_in;
+  if (in == NULL || ppi->tpl_sb_rdmult_scaling_factors == NULL) return 0;
+
+  f[0] = ppi->twopass.kf_zeromotion_pct;
+  f[1] = ppi->p_rc.rate_error_estimate;
+  f[2] = x->cnt_zeromv;
+  f[3] = ppi->filter_level_v;
+  f[4] = ppi->p_rc.num_regions;
+  f[5] = tot->MVc;
+  f[6] = tot->pcnt_inter;
+  f[7] = ppi->p_rc.rolling_target_bits;
+  f[8] = x->palette_pixels;
+  f[9] = ppi->p_rc.kf_boost;
+  f[10] = xd->width;
+  f[11] = ppi->filter_level_u;
+  f[12] = tot->mvr_abs;
+  f[13] = cpi->tf_ctx.num_frames;
+  f[14] = cpi->tf_ctx.noise_levels[1];
+  f[15] = tot->pcnt_second_ref;
+  f[16] = ppi->twopass.modified_error_max;
+  f[17] = in->intra_error;
+  f[18] = (double)ppi->p_rc.total_actual_bits;
+  f[19] = cpi->gf_frame_index;
+  f[20] = cpi->framerate;
+  f[21] = tot->MVr;
+  f[22] = ppi->twopass.rolling_arf_group_actual_bits;
+  f[23] = xd->mi_row;
+  f[24] = in->cor_coeff;
+  f[25] = ppi->tpl_sb_rdmult_scaling_factors[0];
+  f[26] = in->raw_error_stdev;
+  f[27] = cpi->common.features.allow_high_precision_mv;
+  f[28] = xd->bd;
+  f[29] = tot->pcnt_neutral;
+  return 1;
+}
+
+#if LEONARDO_GWMC_DEBUG
+// conferência: uma linha por chamada com quadro, referência, as 30 features e
+// a probabilidade. abre com "a" (acrescenta): apague o arquivo antes de rodar.
+static void gwmc_debug_grava(const AV1_COMP *cpi, int frame, const double *f,
+                             double p) {
+  FILE *arq = fopen("gwmc_debug.csv", "a");
+  if (arq == NULL) return;
+  fprintf(arq, "%u,%d", cpi->common.current_frame.frame_number, frame);
+  for (int i = 0; i < GWMC_FOLDS_LINEAR_N_FEATURES; i++)
+    fprintf(arq, ",%.17g", f[i]);
+  fprintf(arq, ",%.17g\n", p);
+  fclose(arq);
+}
+#endif  // LEONARDO_GWMC_DEBUG
+#endif  // LEONARDO_GWMC_MODELO
 
 // For the given reference frame, computes the global motion parameters for
 // different motion models and finds the best.
@@ -1078,7 +1144,7 @@ static inline void compute_global_motion_for_ref_frame(
        model <= LAST_GLOBAL_TRANS_TYPE; ++model) {
     // o intuito é pre dizer se posso ou não pular a ferramenta
 
-#if WILLIAM_COLLECT_FEATURES
+#if LEONARDO_COLLECT_FEATURES
     struct features_interp_filters features;
     collect_init(&features);
 
@@ -1098,11 +1164,36 @@ static inline void compute_global_motion_for_ref_frame(
     // features.last_best__as_filters__x_filter = last_best.as_filters.x_filter;
     // features.last_best__as_filters__y_filter = last_best.as_filters.y_filter;
     collect_features(&features, x, xd, mbmi, cpi);
-#endif  // WILLIAM_COLLECT_FEATURES
+#endif  // LEONARDO_COLLECT_FEATURES
 
-#if WILLIAM_COLLECT_FEATURES  // quero saber se executou ou não
+#if LEONARDO_COLLECT_FEATURES  // quero saber se executou ou não
     collect_finalize(&features);
-#endif  // WILLIAM_COLLECT_FEATURES
+#endif  // LEONARDO_COLLECT_FEATURES
+
+#if LEONARDO_GWMC_MODELO
+
+    // o modelo gwmc_folds_linear: se a probabilidade de descarte passar do
+    // limiar, pula a busca do GWMC para esta referência. não precisa zerar
+    // nada: update_valid_ref_frames_for_gm() já deixou
+    // cm->global_motion[frame] = default_warp_params.
+    {
+      double gwmc_f[GWMC_FOLDS_LINEAR_N_FEATURES];
+      if (gwmc_monta_features(cpi, gwmc_f)) {
+#if CONFIG_COLLECT_COMPONENT_TIMING
+        start_timing(cpi, av1_compute_gm_leonardo);
+#endif
+        const double gwmc_p = gwmc_folds_linear_prob(gwmc_f);
+#if CONFIG_COLLECT_COMPONENT_TIMING
+        end_timing(cpi, av1_compute_gm_leonardo);
+#endif
+#if LEONARDO_GWMC_DEBUG
+        gwmc_debug_grava(cpi, frame, gwmc_f, gwmc_p);
+#endif
+        if (gwmc_p >= LEONARDO_GWMC_LIMIAR) continue;
+      }
+    }
+
+#endif  // LEONARDO_GWMC_MODELO
 
     // da pra coletar as features aqui
     // varios lugares tem continue, ou seja, nao ta executando a ferramenta, ta
@@ -1114,6 +1205,7 @@ static inline void compute_global_motion_for_ref_frame(
     // executando tudo acima e pulando oq ta abaixo mas se eu treinar aqui e
     // pular la em cima, vou pular tudo oq ta acima e abaixo
 
+
     if (!aom_compute_global_motion(model, cpi->source, ref_buf[frame],
                                    bit_depth, global_motion_method,
                                    downsample_level, motion_models,
@@ -1122,15 +1214,14 @@ static inline void compute_global_motion_for_ref_frame(
         aom_internal_error(error_info, AOM_CODEC_MEM_ERROR,
                            "Failed to allocate global motion buffers");
       }
-      features.discard = 1;
-      collect_finalize(&features);
+
+      COLETA_FINALIZA(features, 1);
       continue;
     }
 
     for (int i = 0; i < RANSAC_NUM_MOTIONS; ++i) {
       if (motion_models[i].num_inliers == 0) {
-        features.discard = 1;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 1);
         continue;
       }
 
@@ -1139,8 +1230,7 @@ static inline void compute_global_motion_for_ref_frame(
 
       // Check that the generated model is warp-able
       if (!av1_get_shear_params(&tmp_wm_params)) {
-        features.discard = 1;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 1);
         continue;
       }
 
@@ -1155,8 +1245,7 @@ static inline void compute_global_motion_for_ref_frame(
       // As translation-type models do not give much gain, we can avoid this bug
       // by never choosing a TRANSLATION type model
       if (tmp_wm_params.wmtype <= TRANSLATION) {
-        features.discard = 1;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 1);
         continue;
       }
 
@@ -1170,8 +1259,7 @@ static inline void compute_global_motion_for_ref_frame(
           src_width, src_height, segment_map, segment_map_w);
 
       if (ref_frame_error == 0) {
-        features.discard = 1;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 1);
         continue;
       }
 
@@ -1190,8 +1278,7 @@ static inline void compute_global_motion_for_ref_frame(
       // av1_refine_integerized_param() can return a simpler model type than
       // its input, so re-check model type here
       if (tmp_wm_params.wmtype <= TRANSLATION) {
-        features.discard = 1;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 1);
         continue;
       }
 
@@ -1203,8 +1290,7 @@ static inline void compute_global_motion_for_ref_frame(
               gm_get_params_cost(&tmp_wm_params, ref_params,
                                  cm->features.allow_high_precision_mv),
               erroradv_tr[gm_erroradv_tr_level])) {
-        features.discard = 1;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 1);
         continue;
       }
 
@@ -1221,8 +1307,7 @@ static inline void compute_global_motion_for_ref_frame(
         // avoid rerunning refine() below.
         memcpy(&(cm->global_motion[frame]), &tmp_wm_params,
                sizeof(WarpedMotionParams));
-        features.discard = 0;
-        collect_finalize(&features);
+        COLETA_FINALIZA(features, 0);
       }
     }
   }
@@ -1470,13 +1555,7 @@ void av1_compute_global_motion_facade(AV1_COMP *cpi) {
   if (cpi->common.current_frame.frame_type == INTER_FRAME && cpi->source &&
       cpi->oxcf.tool_cfg.enable_global_motion && !gm_info->search_done &&
       cpi->sf.gm_sf.gm_search_type != GM_DISABLE_SEARCH) {
-#if CONFIG_COLLECT_COMPONENT_TIMING
-    start_timing(cpi, av1_compute_gm_leonardo);
-#endif
     setup_global_motion_info_params(cpi);
-#if CONFIG_COLLECT_COMPONENT_TIMING
-    end_timing(cpi, av1_compute_gm_leonardo);
-#endif
     // Terminate early if the total number of reference frames is zero.
     if (cpi->gm_info.num_ref_frames[0] || cpi->gm_info.num_ref_frames[1]) {
       gm_alloc_data(cpi, &cpi->td.gm_data);

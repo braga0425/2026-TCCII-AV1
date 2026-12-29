@@ -118,8 +118,10 @@ list(APPEND AOM_AV1_DECODER_SOURCES
             "${AOM_ROOT}/av1/decoder/obu.c")
 
 list(APPEND AOM_AV1_ENCODER_SOURCES # sempre que criar arquivo novo, add aqui e dar reload
-            "${AOM_ROOT}/william/features_collect.c"
-            "${AOM_ROOT}/william/features_collect.h"
+            "${AOM_ROOT}/leonardo/features_collect.c"
+            "${AOM_ROOT}/leonardo/features_collect.h"
+            "${AOM_ROOT}/leonardo/gwmc_folds_linear.c"
+            "${AOM_ROOT}/leonardo/gwmc_folds_linear.h"
             "${AOM_ROOT}/av1/av1_cx_iface.c"
             "${AOM_ROOT}/av1/av1_cx_iface.h"
             "${AOM_ROOT}/av1/encoder/aq_complexity.c"
